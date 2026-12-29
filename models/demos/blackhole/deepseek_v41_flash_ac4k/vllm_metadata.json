@@ -1,0 +1,4 @@
+{
+  "arch": "DeepseekV41Ac4kForCausalLM",
+  "main_class": "models.demos.blackhole.deepseek_v41_flash_ac4k.generator_vllm:DeepseekV41ForCausalLM"
+}

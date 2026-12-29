@@ -1,0 +1,413 @@
+# SPDX-FileCopyrightText: © 2026 Tenstorrent USA, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+import os
+import time
+
+import ttnn
+from models.demos.blackhole.deepseek_v41_flash.tt import comb_defer as _CD
+from models.demos.blackhole.deepseek_v41_flash.tt import dram_levers as _DL
+from models.demos.blackhole.deepseek_v41_flash.tt import fuse_tail_ar as _FT
+from models.demos.blackhole.deepseek_v41_flash.tt import layer as _tt
+from models.demos.blackhole.deepseek_v41_flash.tt import mhc_collapse as _MC
+from models.demos.blackhole.deepseek_v41_flash.tt import mhc_stream_pool
+from models.demos.blackhole.deepseek_v41_flash.tt.layer import _STREAM_BF16, _TLOG, _TLOG_SEEN, _X2LITE, _rnd_bf16
+from models.demos.blackhole.deepseek_v41_flash.tt.mhc import DSV41MHC, _flag, _odd_t, _pad_rows, _slice_rows
+from models.demos.blackhole.deepseek_v41_flash.tt.shared_expert_v2 import DSV41SharedExpertV2 as DSV41SharedExpert
+
+from .config import profile
+from .moe_block import DSV41MoEBlock
+
+
+class DSV41Layer(_tt.DSV41Layer):
+    def __init__(
+        self,
+        mesh_device,
+        mesh_config,
+        ccl,
+        attention,
+        norms,
+        mhc_params,
+        moe_weights,
+        gate_bias_shift,
+        users_per_row=4,
+        eps=1e-20,
+        moe_buffers=None,
+        expert_state=None,
+        workspace=None,
+    ):
+        self.mesh_device, self.mesh_config, self.ccl = mesh_device, mesh_config, ccl
+        self.T = users_per_row
+        _d = lambda tag: self._l1_diag(tag)
+        _d("layer init start")
+        self._bt("layer init start")
+        self.eps = eps
+        self.debug = None  # set to a dict to capture sub-block outputs (error-budget tests)
+        self.attention = attention
+        _d("before mhc")
+        self._bt("(attention built before this)")
+        self.mhc_attn = DSV41MHC(mesh_device, *mhc_params["attn"])
+        self.mhc_ffn = DSV41MHC(mesh_device, *mhc_params["ffn"])
+        _d("after mhc x2")
+        self._bt("mhc x2")
+        from .moe_block import set_rs_ccl
+
+        set_rs_ccl(ccl)  # DSV41_MOE_RS_MIN=1: the MoE reduce_scatter uses the lean semaphores of this CCLManager
+        self.moe = DSV41MoEBlock(
+            mesh_device,
+            moe_weights,
+            topology=ttnn.Topology.Linear,
+            batch_per_device=users_per_row,
+            gate_bias_shift=gate_bias_shift,
+            buffers=moe_buffers,
+            expert_state=expert_state,
+        )
+        if (
+            expert_state is None
+            and os.environ.get("DSV41_MOE_RC", "0") not in ("", "0")
+            and moe_weights.get("cache_dir")
+        ):
+            from models.demos.blackhole.deepseek_v41_flash.tt import moe_rc
+
+            moe_rc.install(self.moe, moe_weights["cache_dir"])  # 12 + R expert slots, before the warmup compiles
+        # norm weights as fp32 tile rows [1, 1, 1, D]: the norm is composed from small ops (see _norm)
+        _d("after moe block (gate+experts+buffers)")
+        self._bt("moe block (gate+experts)")
+        self.moe.warmup()  # before anything else touches L1: see DSV41MoEBlock.warmup
+        _d("after moe warmup")
+        self._bt("moe warmup (compile pass)")
+        sid = next(iter(moe_weights["shared_w0"]))
+        matrices = (moe_weights["shared_w0"][sid], moe_weights["shared_w1"][sid], moe_weights["shared_w2"][sid])
+        v1 = os.environ.get("DSV41_SHARED", "v2") == "v1"
+        use_tp = not v1 and os.environ.get("DSV41_SHARED_EXPERT_TP") == "1"
+        split = use_tp and workspace is not None and workspace.verify and profile().adaptive_prefill
+        if v1:  # accuracy study: the simple v1 shared expert, optionally bf16 weights
+            from models.demos.blackhole.deepseek_v41_flash.tt.shared_expert import DSV41SharedExpert as _V1
+
+            self.shared = _V1(
+                mesh_device,
+                *matrices,
+                dtype=ttnn.bfloat16 if os.environ.get("DSV41_SHARED_DT", "bfp8") == "bf16" else ttnn.bfloat8_b,
+            )
+        elif not split:
+            self.shared = DSV41SharedExpert(mesh_device, *matrices)
+        self.shared_tp = None
+        if use_tp:
+            from models.demos.blackhole.deepseek_v41_flash.tt.shared_expert_tp import DSV41SharedExpertColTP
+
+            self.shared_tp = DSV41SharedExpertColTP(mesh_device, *matrices)
+            if split:
+                # Whole prompts run on P. The Verify graph is bounded to
+                # 6, 12 or 24 rows and always uses the native TP8 stripes.
+                from .prefill.shared import PrefillSharedExpert
+
+                self.shared = PrefillSharedExpert(
+                    mesh_device,
+                    self.shared_tp,
+                    self.moe._verify_layer.routed.col,
+                    *matrices,
+                    buffers=workspace.projection_buffers,
+                )
+        # DSV41_SKINNY_ARM=1 / DSV41_SKINNY_SHARED=1 (init): build the bank-sharded shared-expert chain weights (tt/skinny_shared.py); DSV41_SKINNY_SHARED=1 at call time uses it (replaces linear, slice, slice, multiply, linear)
+        self.skin_sh = None
+        if (
+            self.shared_tp is not None
+            and (os.environ.get("DSV41_SKINNY_ARM") == "1" or os.environ.get("DSV41_SKINNY_SHARED") == "1")
+            and _DL.want_skinny_shared_copy(users_per_row)
+        ):  # DSV41_COPY_GUARD=1 (tt/dram_levers.py)
+            from models.demos.blackhole.deepseek_v41_flash.tt.skinny_shared import SkinnyShared
+
+            self.skin_sh = SkinnyShared(mesh_device, *matrices)
+        up = lambda t: ttnn.from_torch(
+            t.reshape(1, 1, 1, -1).float(),
+            device=mesh_device,
+            dtype=ttnn.float32,
+            layout=ttnn.TILE_LAYOUT,
+            memory_config=ttnn.DRAM_MEMORY_CONFIG,
+            mesh_mapper=ttnn.ReplicateTensorToMesh(mesh_device),
+        )
+        self.attn_norm_w, self.ffn_norm_w = up(norms["attn_norm"]), up(norms["ffn_norm"])
+        self._bt("shared expert + norms")
+
+    def forward_chunks(self, xs, pres, st):
+        """Row-chunked layer for T > 32 token rows (spec verify at U*(1+k) > 32 rows per mesh row, DSV41_SPEC_ROWS=1): the mHC kernels / shared expert take <= 32 rows,
+        so the residual streams are kept as a LIST of <= 32-row chunks (xs[c] [Tc,1,4,D] fp32, pres[c] [Tc,1,1,4]); attention and the MoE see the concatenated
+        [1,1,T,D] rows (state is per user, rows are independent), the shared expert and every mHC op run per chunk. -> (xs, ffn_pres).
+        """
+        n = len(xs)
+        rows = [int(x.shape[0]) for x in xs]
+        offs = [sum(rows[:i]) for i in range(n)]
+        sl = lambda t, c: ttnn.slice(t, [0, 0, offs[c], 0], [1, 1, offs[c] + rows[c], t.shape[3]])
+        mix = [self.mhc_attn.mixes(x) for x in xs]
+        hs = [self.mhc_attn.collapse_norm(xs[c], pres[c], self.attn_norm_w, self.eps) for c in range(n)]
+        h = ttnn.concat(hs, dim=2)
+        a = self.attention.forward(h, st)  # [1,1,T,D] bf16
+        x2s, fmix = [], []
+        for c in range(n):
+            x2, fm = self.mhc_attn.expand_mixes(sl(a, c), xs[c], mix[c][1], mix[c][2], None, self.mhc_ffn)
+            x2s.append(x2)
+            fmix.append(fm)
+        hh = [
+            self.mhc_ffn.collapse_norm_rm(x2s[c], mix[c][0], self.ffn_norm_w, self.eps) for c in range(n)
+        ]  # (h [1,1,Tc,D], h_tok [Tc,1,1,D])
+        h = ttnn.concat([t[0] for t in hh], dim=2)
+        h_tok = ttnn.concat([t[1] for t in hh], dim=0)
+        m = self.moe.forward(h, h_tok, None)
+        if int(m.shape[-1]) != int(h.shape[-1]):
+            m = self.mesh_config.allgather(
+                m,
+                self.ccl,
+                axis=1,
+                dim=3,
+                **({"lean_ag": True} if getattr(self.mesh_config, "_dsv41_lean", False) else {}),
+            )
+        outs = []
+        for c in range(n):
+            sh = self.shared.forward(hh[c][0])
+            x3 = self.mhc_ffn.expand(sl(m, c), x2s[c], fmix[c][1], fmix[c][2], sh)
+            outs.append(ttnn.to_memory_config(x3, ttnn.DRAM_MEMORY_CONFIG))
+        return outs, [ttnn.to_memory_config(f[0], ttnn.DRAM_MEMORY_CONFIG) for f in fmix]
+
+    def forward(self, x, pre_in, st, profile=None, forced_routing=None):
+        """x [T,1,4,D] fp32, pre_in [T,1,1,4] fp32, st: attention step inputs -> (x_new, ffn_pre).
+
+        ``profile``: optional dict; when given, every section is bracketed by a device sync and its wall time (s)
+        accumulated under its name (this serialises the host, so the sum is an upper bound of the eager latency).
+        """
+        T = self.T
+        t0 = [time.perf_counter()]
+
+        def mark(name):
+            if profile is not None:
+                ttnn.synchronize_device(self.mesh_device)
+                t1 = time.perf_counter()
+                profile[name] = profile.get(name, 0.0) + (t1 - t0[0])
+                if profile.get("_l1_trace") is not None:  # debug: L1 allocator state after each section
+                    mv = ttnn.get_memory_view(self.mesh_device, ttnn.BufferType.L1)
+                    profile["_l1_trace"].append(
+                        (name, mv.total_bytes_allocated_per_bank, mv.largest_contiguous_bytes_free_per_bank)
+                        + (
+                            (
+                                ttnn.get_memory_view(
+                                    self.mesh_device, ttnn.BufferType.DRAM
+                                ).total_bytes_allocated_per_bank,
+                            )
+                            if profile.get("_dram")
+                            else ()
+                        )
+                    )
+                t0[0] = time.perf_counter()
+
+        # T = 5..7 (the B=4 spec drafter's 5 rows per user) runs the T=8 mHC kernels. Pad the stream ONCE here
+        # instead of letting every mhc entry point pad its own operands again: six [T,1,4,D] fp32 pads (plus their
+        # FillPads) per layer become one, and the mixes coefficients stay 8-row so expand needs no pad either.
+        # Branch taken only on this decode path: _odd_t(T) is None for T in (4, 8, 16, 32) and for DSV41_MHC_PAD8=0,
+        # where P*/S* are the identity and every call below is exactly the previous code.
+        # The drafter keeps its stream ALREADY padded (x / pre_in [Tp,1,..] on entry, same on exit): no pad on entry, no slice on exit, between its 3 stages.
+        sbf = _STREAM_BF16 or getattr(
+            self, "stream_bf16", False
+        )  # per-layer switch (the drafter stages: DSV41_DRAFT_STREAM_BF16=1)
+        kept = (not sbf) and _odd_t(T) is not None and int(x.shape[0]) == _odd_t(T)
+        Tp = None if (sbf or (int(x.shape[0]) != T and not kept)) else _odd_t(T)
+        if Tp:
+            P0 = lambda t: _pad_rows(t, T, Tp, 0)  # noqa: E731
+            P2 = lambda t: _pad_rows(t, T, Tp, 2)  # noqa: E731
+            S0 = lambda t: _slice_rows(t, T, 0)  # noqa: E731
+            S2 = lambda t: _slice_rows(t, T, 2)  # noqa: E731
+        else:
+            P0 = P2 = S0 = S2 = lambda t: t  # noqa: E731
+        xp, prep = (x, pre_in) if kept else (P0(x), P0(pre_in))
+        S0o = (lambda t: t) if kept else S0  # stream outputs
+
+        fuse_pre = (not sbf) and self.mhc_attn.pre_fused_ok(
+            int(xp.shape[0])
+        )  # L02: mixes + collapse + norm of a sub-block in ONE program
+        if (
+            _TLOG
+        ):  # diagnostic (default off): one line per distinct (layer class, T, stream rows, fused?) seen while tracing
+            _k = (type(self).__name__, T, int(x.shape[0]), int(xp.shape[0]), bool(fuse_pre))
+            if _k not in _TLOG_SEEN:
+                _TLOG_SEEN.add(_k)
+                print(
+                    f"MHC_TLOG layer={type(self).__name__} T={_k[1]} x_rows={_k[2]} mhc_rows={_k[3]} fused_front={_k[4]}",
+                    flush=True,
+                )
+        if fuse_pre:
+            (attn_pre, attn_post, attn_comb), h = self.mhc_attn.mixes_collapse(
+                xp, prep, self.attn_norm_w, self.eps, defer=_CD.enabled(int(xp.shape[0]))
+            )
+            mark("mhc_attn_mixes+collapse+norm")
+        else:
+            attn_pre, attn_post, attn_comb = self.mhc_attn.mixes(xp)
+            mark("mhc_attn_mixes")
+            h = S2(
+                self.mhc_attn.collapse_norm(xp, prep, self.attn_norm_w, self.eps)
+            )  # fused collapse + RMSNorm -> bf16 [1,1,T,D]
+            mark("mhc_attn_collapse+norm")
+        _ft_on = (
+            (not sbf)
+            and (self.mhc_pool_tag == "main" or os.environ.get("DSV41_FUSE_TAIL_DRAFT", "0") == "1")
+            and _FT.applies(self.mesh_device, T)
+            and int(xp.shape[0]) in _FT.supported_T()
+            and (_flag("DSV41_MHC_EXPAND_VALID") or _flag("DSV41_MHC_LANEPAR"))
+            and _flag("DSV41_MHC_EXPAND_V2", "1")
+        )
+        if _ft_on:
+            self.attention._ft_defer = True
+        a = self.attention.forward(h, st)  # [1,1,T,D] bf16, replicated (a FusedPartial with DSV41_FUSE_TAIL)
+        _CD.flush(self.mesh_device)  # attn_comb complete (a no-op when attn_front took the deferred Sinkhorn)
+        mark("attention")
+        _MC.WANT = (
+            getattr(self, "skin_sh", None) is not None
+            and os.environ.get("DSV41_SKINNY_SHARED") == "1"
+            and os.environ.get("DSV41_SKINNY_HC") == "1"
+        )
+        # a: bf16 [1,1,T,D], consumed as is; expand + the FFN-side mixes are one program with DSV41_MHC_EP=1
+        if isinstance(
+            a, _FT.FusedPartial
+        ):  # DSV41_FUSE_TAIL: all-reduce + attention-side mHC post in ONE program (tt/fuse_tail_ar.py)
+            self.attention._ft_defer = False
+            _buf = mhc_stream_pool.get(self.mesh_device, T, int(xp.shape[3]), self.mhc_pool_tag, "attn")
+            x2 = _FT.shared(self.mesh_device).call_post(a.part, xp, attn_comb, attn_post, _buf)
+            ttnn.deallocate(a.part)
+            fused = None
+            if not fuse_pre:
+                ffn_pre, ffn_post, ffn_comb = self.mhc_ffn.mixes(x2)
+        elif sbf:  # accuracy study: round the stream to bf16 at every hc_post like the bf16 reference / GPU model
+            x2 = _rnd_bf16(self.mhc_attn.expand(a, xp, attn_post, attn_comb, None))
+            ffn_pre, ffn_post, ffn_comb = self.mhc_ffn.mixes(x2)
+        elif fuse_pre:
+            # DSV41_MHC_LANEPAR=1: the attention-side expand and the FFN-side mixes + collapse + norm are ONE program (mhc_lane); None = not applicable
+            fused = self.mhc_ffn.expand_front(
+                P2(a), xp, attn_post, attn_comb, attn_pre, self.ffn_norm_w, self.eps, pool=(self.mhc_pool_tag, "attn")
+            )
+            if fused is not None:
+                x2 = fused[0]
+            else:
+                # DSV41_MHC_X2LITE=1: x2 only feeds the FFN-side mHC kernels (rows 0..3 read with 256 B reads): write just those rows
+                # (superseded by the valid-row write when DSV41_MHC_EXPAND_VALID=1 and the pooled buffer applies)
+                x2 = self.mhc_attn.expand(
+                    P2(a),
+                    xp,
+                    attn_post,
+                    attn_comb,
+                    None,
+                    lite=_X2LITE or getattr(self, "x2lite", False),
+                    pool=(self.mhc_pool_tag, "attn"),
+                )
+        else:
+            x2, (ffn_pre, ffn_post, ffn_comb) = self.mhc_attn.expand_mixes(
+                P2(a), xp, attn_post, attn_comb, None, self.mhc_ffn, pool=(self.mhc_pool_tag, "attn")
+            )
+        mark("mhc_attn_expand+ffn_mixes")
+        if fuse_pre and fused is not None:
+            (ffn_pre, ffn_post, ffn_comb), h, h_tok = fused[1], fused[2], fused[3]
+        elif fuse_pre:
+            (ffn_pre, ffn_post, ffn_comb), h, h_tok = self.mhc_ffn.mixes_collapse(
+                x2, attn_pre, self.ffn_norm_w, self.eps, emit_rm=True, defer=_CD.enabled(int(x2.shape[0]))
+            )
+        else:
+            h, h_tok = self.mhc_ffn.collapse_norm_rm(
+                x2, attn_pre, self.ffn_norm_w, self.eps
+            )  # h [1,1,Tp,D] bf16, h_tok [Tp,1,1,D] bf16 row-major
+            h, h_tok = S2(h), S0(h_tok)
+        mark("mhc_ffn_collapse+norm")
+        _MC.WANT = False
+        tp = getattr(self, "shared_tp", None)
+        use_tp = tp is not None and getattr(self.moe, "can_fold", lambda: False)() and h.shape[2] < 32
+        if use_tp:
+            if (
+                getattr(self, "skin_sh", None) is not None
+                and os.environ.get("DSV41_SKINNY_SHARED") == "1"
+                and int(h.shape[2]) <= (16 if os.environ.get("DSV41_SKINNY_SHARED_T16", "0") == "1" else 8)
+            ):  # DSV41_SKINNY_SHARED_T16=1 (call time): 9..16 rows take the bank kernel too (two row tiles), else the TP path
+                hcm = (
+                    _MC.LAST_COMPACT
+                )  # compact copy of h written by the collapse+norm program (DSV41_SKINNY_HC=1), freed right after this consumer
+                rs = None
+                # MoEVerify owns routing. Supplying separate router output selects its forced-route fallback.
+                if (
+                    hcm is None
+                    and forced_routing is None
+                    and getattr(self.moe, "_verify_layer", None) is None
+                    and os.environ.get("DSV41_ROUTER_SHARED", "0") == "1"
+                ):
+                    from models.demos.blackhole.deepseek_v41_flash.tt import router_shared as _RS
+
+                    rs = _RS.run(getattr(self.moe, "gate", None), self.skin_sh, h, int(h.shape[2]))
+                if rs is not None:
+                    part, forced_routing = rs
+                else:
+                    part = self.skin_sh(hcm if hcm is not None else h, int(h.shape[2]))
+                if hcm is not None:
+                    ttnn.deallocate(hcm)
+                    _MC.LAST_COMPACT = None
+            else:
+                part = tp.forward(h)
+            # this column's slice of the shared expert; summed with the routed partial by the MoE reduce_scatter
+            mark("shared_expert_tp")
+            _ft_moe = (
+                (not sbf)
+                and (self.mhc_pool_tag == "main" or os.environ.get("DSV41_FUSE_TAIL_DRAFT", "0") == "1")
+                and self.debug is None
+                and getattr(self.moe, "supports_ft_defer", False)
+                and os.environ.get("DSV41_FUSE_TAIL_MOE", "1") == "1"
+                and _FT.applies(self.mesh_device, T)
+                and int(x2.shape[0]) == T
+                and (_flag("DSV41_MHC_EXPAND_VALID") or _flag("DSV41_MHC_LANEPAR"))
+                and _flag("DSV41_MHC_EXPAND_V2", "1")
+            )
+            m = self.moe.forward(h, h_tok, forced_routing, fold=part, **({"ft_defer": True} if _ft_moe else {}))
+            ttnn.deallocate(part)
+        else:
+            m = self.moe.forward(h, h_tok, forced_routing)  # [1,1,T,D/cols] per device
+        # ffn_comb complete (a no-op when SkinnyShared / the router took the deferred Sinkhorn)
+        _CD.flush(self.mesh_device)
+        mark("moe")
+        if isinstance(m, _FT.FusedPartial) or int(m.shape[-1]) == int(h.shape[-1]):
+            pass
+        else:
+            m = self.mesh_config.allgather(
+                m,
+                self.ccl,
+                axis=1,
+                dim=3,
+                **({"lean_ag": True} if getattr(self.mesh_config, "_dsv41_lean", False) else {}),
+            )  # -> [1,1,T,D] replicated
+        mark("moe_allgather")
+        sh = (
+            None if use_tp else self.shared.forward(h)
+        )  # shared expert, replicated bfp8 (see shared_expert.py); None: folded into m
+        mark("shared_expert")
+        if self.debug is not None:
+            self.debug.update(
+                attn_out=a,
+                ffn_in=h,
+                ffn_out=m if sh is None else ttnn.add(ttnn.typecast(m, ttnn.float32), sh),
+                routed=m,
+                shared=sh,
+            )
+        if isinstance(
+            m, _FT.FusedPartial
+        ):  # DSV41_FUSE_TAIL: reduce_scatter + all_gather + FFN-side mHC post in ONE program
+            _buf = mhc_stream_pool.get(self.mesh_device, T, int(x2.shape[3]), self.mhc_pool_tag, "ffn")
+            x3 = _FT.shared(self.mesh_device).call_post(m.part, x2, ffn_comb, ffn_post, _buf)
+            ttnn.deallocate(m.part)
+        else:
+            x3 = S0o(
+                self.mhc_ffn.expand(
+                    P2(m), x2, ffn_post, ffn_comb, None if sh is None else P2(sh), pool=(self.mhc_pool_tag, "ffn")
+                )
+            )  # post * (routed + shared) + comb^T x, summed inside the kernel
+        if sbf:
+            x3 = _rnd_bf16(x3)
+        mark("mhc_ffn_expand")
+        # hand DRAM-resident tensors to the caller (the next layer): an L1-sharded `ffn_pre` kept alive across
+        # calls overlaps the static buffers of the next norm kernel.
+        if (
+            os.environ.get("DSV41_MHC_POOL_L1") == "1"
+        ):  # the stream buffers are pooled (persistent) L1 tensors: hand them on as they are (no copy, no L1 -> DRAM op); ffn_pre is a small DRAM / L1 tensor
+            return x3, ttnn.to_memory_config(S0o(ffn_pre), ttnn.DRAM_MEMORY_CONFIG)
+        return ttnn.to_memory_config(x3, ttnn.DRAM_MEMORY_CONFIG), ttnn.to_memory_config(
+            S0o(ffn_pre), ttnn.DRAM_MEMORY_CONFIG
+        )
