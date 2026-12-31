@@ -1,0 +1,1576 @@
+{
+  "repository": "https://github.com/tenstorrent/tt-metal",
+  "release": "DeepSeek-V4.1-Flash 0.30.0 (rel11)",
+  "commit": "cca9f3f08da3468e32a27cdfc399b0bd1898f6f3",
+  "source_git_blobs": {
+    "flash/__init__.py": {
+      "models/demos/blackhole/deepseek_v41_flash/__init__.py": "e13459ada2877a67fad216d55a31379cb8db5e78"
+    },
+    "flash/assets/runtime_spec_b16_k5_262144_vision.json": {
+      "models/demos/blackhole/deepseek_v41_flash/assets/runtime_spec_b16_k5_262144_vision.json": "5e04422934889d07a6a8a8d222dd1fe62ad5eb4a"
+    },
+    "flash/configs/deepseek_v41_flash.yaml": {
+      "models/demos/blackhole/deepseek_v41_flash/configs/deepseek_v41_flash.yaml": "403d23758e9cdd80029264f150ae21cbb7b783ee"
+    },
+    "flash/configs/gate_cutoffs.json": {
+      "models/demos/blackhole/deepseek_v41_flash/configs/gate_cutoffs.json": "1f60f068247cf4e11d5fd20683c439abd7bcfd8b"
+    },
+    "flash/reference/__init__.py": {
+      "models/demos/blackhole/deepseek_v41_flash/reference/__init__.py": "e13459ada2877a67fad216d55a31379cb8db5e78"
+    },
+    "flash/reference/ref_kernels.py": {
+      "models/demos/blackhole/deepseek_v41_flash/reference/ref_kernels.py": "106be63ffeb23d3128fed3453fd730b52e4c34bf"
+    },
+    "flash/reference/ref_layer.py": {
+      "models/demos/blackhole/deepseek_v41_flash/reference/ref_layer.py": "90b4caeab48da825f1cd030c301bc3fa31c9ae0a"
+    },
+    "flash/tt/__init__.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/__init__.py": "8153202820d842c85a3ee5f684a3fa95e78875ef"
+    },
+    "flash/tt/admit_shadow.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/admit_shadow.py": "de3b3dd345ad88d3fdf8a4dfdf90ed2fe229848e"
+    },
+    "flash/tt/af_minbyte.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/af_minbyte.py": "5adaec64fd9fd8829f703708bab0ae4684b09fa5"
+    },
+    "flash/tt/ag_push.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ag_push.py": "b6dc96c54eb9b6788f4fd7df27ade4ed68dfe20d"
+    },
+    "flash/tt/apc_grid.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/apc_grid.py": "e79cb839f6fa9d38348fd9367981b7697c03a627"
+    },
+    "flash/tt/apc_halo_send.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/apc_halo_send.py": "5ed5404a66dce7146422027dd902f6d22bf57063"
+    },
+    "flash/tt/apc_paged.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/apc_paged.py": "2e272fa0e32a8db3facb3fca46dca55da85b0e7a"
+    },
+    "flash/tt/apc_paged_model.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/apc_paged_model.py": "cd019ea157f60a946cd6df7d6c83001126dcfc04"
+    },
+    "flash/tt/apc_paged_store.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/apc_paged_store.py": "a7e80faa4060514405902884214e88493f83ed2b"
+    },
+    "flash/tt/attention.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attention.py": "666467c2f785846b9b11032ec5a992b29905319b"
+    },
+    "flash/tt/attn_front.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_front.py": "f3ac58e3580cf20006922647b8c531e1fc23764f"
+    },
+    "flash/tt/attn_front_kernels/af_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_front_kernels/af_compute.cpp": "041a19bf4c72c45171dd016c4db079cbfac30424"
+    },
+    "flash/tt/attn_front_kernels/af_groups.hpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_front_kernels/af_groups.hpp": "08813cad0121dc2022fbab20a8d677e36437b017"
+    },
+    "flash/tt/attn_front_kernels/af_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_front_kernels/af_reader.cpp": "a8ecfc8d6826bfff3c853eaf71a28c49673636e4"
+    },
+    "flash/tt/attn_front_kernels/af_reader2.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_front_kernels/af_reader2.cpp": "334ce408cb4c0dd8933a3193565dedd5f1bcfebb"
+    },
+    "flash/tt/attn_front_kernels/af_recv.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_front_kernels/af_recv.cpp": "d0772c698235671cfe5211b5fd53ecde7474a89b"
+    },
+    "flash/tt/attn_front_kernels/af_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_front_kernels/af_writer.cpp": "9ecdcf0273baf9b96aac62a6f3e89e0e5bc0acf4"
+    },
+    "flash/tt/attn_fused.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_fused.py": "d5d48cbd86df9da6fd7d5f9efd40e8e7e77edd31"
+    },
+    "flash/tt/attn_kernels/cmp_commit.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/cmp_commit.cpp": "67db9520a77d80e02f484268a79a085472572a27"
+    },
+    "flash/tt/attn_kernels/cmp_shift.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/cmp_shift.cpp": "3638205818cf16fc2c3770915e86867b31168a83"
+    },
+    "flash/tt/attn_kernels/post_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/post_compute.cpp": "dae8fdb4980a8d11377fd028f4abbfad03726432"
+    },
+    "flash/tt/attn_kernels/post_pass.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/post_pass.cpp": "e352715d564122b404876159d3c860186b1241dc"
+    },
+    "flash/tt/attn_kernels/post_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/post_reader.cpp": "1e4162676c900ad85db2c06fde6f5fb8690f63d0"
+    },
+    "flash/tt/attn_kernels/post_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/post_writer.cpp": "2637e9d927235b62b0917b3e30eaffaf728e6393"
+    },
+    "flash/tt/attn_kernels/pre_common.hpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/pre_common.hpp": "f923a9d98ff27966961b4672ab436477355839d1"
+    },
+    "flash/tt/attn_kernels/pre_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/pre_reader.cpp": "c72ef4977c10361be898b55bddb07909f90be60c"
+    },
+    "flash/tt/attn_kernels/pre_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/pre_writer.cpp": "9c1b28368446d31b6a6b5140b6f498f0df9de10f"
+    },
+    "flash/tt/attn_kernels/qkh_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/qkh_compute.cpp": "0330c09b39e1ad140a6754a7bbcdaa010c6a9a12"
+    },
+    "flash/tt/attn_kernels/qkh_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/qkh_reader.cpp": "6d137415d1b1c1bfc71d817b3481cea58ac3bddb"
+    },
+    "flash/tt/attn_kernels/qkh_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/qkh_writer.cpp": "e900d285975613945dcb331a10668b0cc78e36f0"
+    },
+    "flash/tt/attn_kernels/qkn_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/qkn_compute.cpp": "cc53ca0c78e2f0abf0f4bb553a9c51ad79ae0ee9"
+    },
+    "flash/tt/attn_kernels/qkn_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/qkn_reader.cpp": "71f4d996ba0c6eed19d66ba211bd7c551cf3b23a"
+    },
+    "flash/tt/attn_kernels/qkn_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/qkn_writer.cpp": "3668d3669897ebbde56d21d8d73644542a7b4182"
+    },
+    "flash/tt/attn_kernels/rope_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/rope_compute.cpp": "c6cbda01dcc8887dc47dace4c406ca73bcc57e19"
+    },
+    "flash/tt/attn_kernels/rope_full.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/rope_full.cpp": "7f6d17a72b46c93597a9630cb76ee160986bce10"
+    },
+    "flash/tt/attn_kernels/rope_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/rope_reader.cpp": "b0a30e886f89d6b58d7ebd8a15f9d762ded10fde"
+    },
+    "flash/tt/attn_kernels/rope_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_kernels/rope_writer.cpp": "b6a3db4e91da1dffa6d0bb2924ac174fe61421ac"
+    },
+    "flash/tt/attn_pre.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/attn_pre.py": "50be08eecbb77af73f35dc8281ec7b7600de4194"
+    },
+    "flash/tt/bank_place.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/bank_place.py": "e6f99f5cfc930ca3a56bc12b83a0109ca5f4593a"
+    },
+    "flash/tt/build_slots.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/build_slots.py": "df91f3a59198b2a5ac8a678bb76983d602c565e8"
+    },
+    "flash/tt/ccl_full_grid.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ccl_full_grid.py": "a0d65cc9ee9ddbf93d775672fe0363d458199486"
+    },
+    "flash/tt/ccl_lean.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ccl_lean.py": "42c0575350537b4463b8c852e08a8297366dd846"
+    },
+    "flash/tt/chunk_rule.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/chunk_rule.py": "dbb36855268e039cffb072fc334340e8bad7c61e"
+    },
+    "flash/tt/ckpt_stamp.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ckpt_stamp.py": "b5a098b3e63aa2b7e1350674e7507350834fab5b"
+    },
+    "flash/tt/cmp_fuse.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/cmp_fuse.py": "d631c39ea617f1f060d6d9e8e7444cca156cca39"
+    },
+    "flash/tt/comb_defer.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/comb_defer.py": "b62c5407c164303b97f30d93aeb595fbcf3bbb9e"
+    },
+    "flash/tt/common.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/common.py": "774994167eda1f604bc1632628c610bda3fc728e"
+    },
+    "flash/tt/decfuse_kernels/eg2_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/eg2_compute.cpp": "e45444a200ff6675944b42b93a811db3e13ffb33"
+    },
+    "flash/tt/decfuse_kernels/eg2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/eg2_reader.cpp": "d61c733dbb09cdd3fc1cde83ebdf51236e7489f3"
+    },
+    "flash/tt/decfuse_kernels/eg2_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/eg2_writer.cpp": "91305ff320b6718e7a7e921b93f8948f0e218ef1"
+    },
+    "flash/tt/decfuse_kernels/egx_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egx_reader.cpp": "cd32e80bd604fbc6e4cf0905371ba700f376f1bf"
+    },
+    "flash/tt/decfuse_kernels/egxa_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egxa_compute.cpp": "882dc5e5025dc1f3c9bf52b78ca728a2aa1c9cd7"
+    },
+    "flash/tt/decfuse_kernels/egxa_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egxa_writer.cpp": "26b49ac2453cacaaf4f4ca578cc1aebb6cbca8c7"
+    },
+    "flash/tt/decfuse_kernels/egxc_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egxc_compute.cpp": "fea89647f275619c2aafb0804d53acef26cebfa8"
+    },
+    "flash/tt/decfuse_kernels/egxc_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egxc_writer.cpp": "c43081b254d54aa0e677fd775cfca1a97f4c1498"
+    },
+    "flash/tt/decfuse_kernels/egy_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egy_reader.cpp": "7b3cd2ce97374ef9d26cd643934bce9d7af83216"
+    },
+    "flash/tt/decfuse_kernels/egya_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egya_compute.cpp": "ef28c798f191100894dd458d141733318ea407cb"
+    },
+    "flash/tt/decfuse_kernels/egya_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egya_writer.cpp": "9e3e5b65af52a07dcc905c06cb14a4cc204b3e00"
+    },
+    "flash/tt/decfuse_kernels/egyc_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egyc_compute.cpp": "2ba9b854320cf15d3c55bc914751eb110832583f"
+    },
+    "flash/tt/decfuse_kernels/egyc_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/egyc_writer.cpp": "857236cdf9b7392332fba505edea181f7ca9c7cf"
+    },
+    "flash/tt/decfuse_kernels/kc_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/kc_compute.cpp": "707ab38ef050a00430ab90be4c56b13155254e5d"
+    },
+    "flash/tt/decfuse_kernels/kc_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/kc_reader.cpp": "11cbf45f0ddc13195f57df0509a7c3a05259f4f4"
+    },
+    "flash/tt/decfuse_kernels/kc_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/kc_writer.cpp": "019db89873071648eee23722cd0a9ec24e0265ca"
+    },
+    "flash/tt/decfuse_kernels/nrm16_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/nrm16_compute.cpp": "c549a010b91b9b17717738adef1bd3bab19deefe"
+    },
+    "flash/tt/decfuse_kernels/nrm16_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/nrm16_reader.cpp": "583950bfc998c6b65c216d4f9e6de60f3efa267a"
+    },
+    "flash/tt/decfuse_kernels/nrm16_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/nrm16_writer.cpp": "615afe3ee2a5feaf0827ffdaa43e38a0c9035db2"
+    },
+    "flash/tt/decfuse_kernels/oc16_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/oc16_compute.cpp": "d80b1044822ef860d28cef7b9ad6c300356a4a93"
+    },
+    "flash/tt/decfuse_kernels/oc16_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/oc16_reader.cpp": "b13e24e258d28154a99dc224f628c3f5c5028268"
+    },
+    "flash/tt/decfuse_kernels/oc16_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/oc16_writer.cpp": "e1eaa6c4f46a0a1753ba7ff00a61c4a1f3fd863d"
+    },
+    "flash/tt/decfuse_kernels/sg_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/sg_compute.cpp": "38a671ad56a31dcb4de38c06bd653ca8c2f9145d"
+    },
+    "flash/tt/decfuse_kernels/sg_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/sg_reader.cpp": "1852fd7871f63e56534ab46760ba5a0ca9543027"
+    },
+    "flash/tt/decfuse_kernels/sg_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/sg_writer.cpp": "c85228040d9ad6c951201952a67170c30f04e641"
+    },
+    "flash/tt/decfuse_kernels/ss_build.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decfuse_kernels/ss_build.cpp": "2b192d0a0fa30470ada4ebc51f7d0ee46f18eebd"
+    },
+    "flash/tt/decode_buckets.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decode_buckets.py": "272036ed613bd0e48df4b58122bd2ff4d66e5e23"
+    },
+    "flash/tt/decoder.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/decoder.py": "bfddce2cb7a88fc55f38eab9b4a3624f073d231b"
+    },
+    "flash/tt/device_head.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/device_head.py": "c824246f0e9276cdee270f09e196ca9804b63839"
+    },
+    "flash/tt/device_sampler.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/device_sampler.py": "bae94c8e6246ddc50d56e4e2564e6d3988afa36d"
+    },
+    "flash/tt/draft_fused.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_fused.py": "5a5c9481e4a724a6baf4350dbdb73a861ae4b42a"
+    },
+    "flash/tt/draft_kernels/accept_glue.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/accept_glue.cpp": "fccee13113f24cf2f7aef7684614c24e150f1827"
+    },
+    "flash/tt/draft_kernels/argpack.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/argpack.cpp": "ecec9eb3671f4900703e7e0076dec955430b805f"
+    },
+    "flash/tt/draft_kernels/argtile.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/argtile.cpp": "bb0f3ebbb440faa72796e92ed4e5ee13c6e13689"
+    },
+    "flash/tt/draft_kernels/b1_glue.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/b1_glue.cpp": "a9009e1403828fdf912d8a22b3048a6a6e041b2a"
+    },
+    "flash/tt/draft_kernels/cq_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/cq_compute.cpp": "618e829c6444902f9958fc6b5d94a36ac56b67d0"
+    },
+    "flash/tt/draft_kernels/cq_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/cq_reader.cpp": "f6ca56343006d7b5b22d986a822469fe8a4d025d"
+    },
+    "flash/tt/draft_kernels/cq_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/cq_writer.cpp": "3fd772212084c4e9991f1e12dac191c0bca3e7a9"
+    },
+    "flash/tt/draft_kernels/ct_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/ct_compute.cpp": "cd70334ea3022987996d850e3044e7addee1ff8a"
+    },
+    "flash/tt/draft_kernels/ct_compute2.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/ct_compute2.cpp": "0d11a7b0985440571929b37b3f8ad2de10cd51c7"
+    },
+    "flash/tt/draft_kernels/ct_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/ct_reader.cpp": "0cc43751c246499785521a3ea94be0370a262f6e"
+    },
+    "flash/tt/draft_kernels/ct_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/ct_writer.cpp": "7a0279c8519ee174f54deae97b10c190d5dd31bb"
+    },
+    "flash/tt/draft_kernels/ctrl_split.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/ctrl_split.cpp": "a8a2a8e824a65d4d7ab5438cd48dc2d5921a6cf4"
+    },
+    "flash/tt/draft_kernels/dpost_pass.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/dpost_pass.cpp": "a4a7e67c36ca80f1c95d3bbd06b490b9dda24c14"
+    },
+    "flash/tt/draft_kernels/dpost_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/dpost_reader.cpp": "e4e64debbf8b1ac30961846e3fc1a1af739f5153"
+    },
+    "flash/tt/draft_kernels/draft_state.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/draft_state.cpp": "1ef13314e789f7a5c22b2e7cd5b3468eb01d5440"
+    },
+    "flash/tt/draft_kernels/fstep_common.hpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/fstep_common.hpp": "388ca7ad40d04ed8fc64f4032cff165321a9aa85"
+    },
+    "flash/tt/draft_kernels/hc_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/hc_compute.cpp": "0265489ac9b084b6b648d29cadec813dac2dcefb"
+    },
+    "flash/tt/draft_kernels/hc_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/hc_reader.cpp": "2ec5b442428d3853715915fe74a24b828952fd85"
+    },
+    "flash/tt/draft_kernels/hc_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/hc_writer.cpp": "20ff39a4c6d79cc495796abea69c45f7218001ee"
+    },
+    "flash/tt/draft_kernels/hn_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/hn_compute.cpp": "950faa57f96f60bbd1def27915eaf6fbb121c285"
+    },
+    "flash/tt/draft_kernels/hn_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/hn_reader.cpp": "74fbbe71fdb362e8a3e4ab572441ff7fde0c4bf5"
+    },
+    "flash/tt/draft_kernels/hn_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/hn_writer.cpp": "3882349dccbee3bc7cd9144ccf004cdb93f855f1"
+    },
+    "flash/tt/draft_kernels/kvw.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/kvw.cpp": "de211a1cffc6d3df5e92acdcf45071fd07fd2b8e"
+    },
+    "flash/tt/draft_kernels/madd_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/madd_compute.cpp": "07b6939a5fb5107f65a558305e1ef19edc59e254"
+    },
+    "flash/tt/draft_kernels/madd_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/madd_reader.cpp": "04c24a6d793a17d2578a0fa7b1cc8fd2f453b05b"
+    },
+    "flash/tt/draft_kernels/madd_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/madd_writer.cpp": "465b82416ac2b72e7e1d973b891e91f9f046e3e6"
+    },
+    "flash/tt/draft_kernels/mstep_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/mstep_compute.cpp": "ac81f32c91e2efbc151849a6cdc53f3737211422"
+    },
+    "flash/tt/draft_kernels/mstep_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/mstep_reader.cpp": "71ceace1e43e1412631cebdce888530a2482c423"
+    },
+    "flash/tt/draft_kernels/mstep_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/mstep_writer.cpp": "acf8ff45fbf724584b1b5c4a9caa90ead8d849ed"
+    },
+    "flash/tt/draft_kernels/pack2.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/pack2.cpp": "fa7d0fd245a648a9cae6a417a4b43459714f2fe8"
+    },
+    "flash/tt/draft_kernels/pair_tok.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/pair_tok.cpp": "3235088ce613426d9173063302fdf4f3e1a8d6aa"
+    },
+    "flash/tt/draft_kernels/prefeed.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/prefeed.cpp": "5f1b7554ff0bb2ad5ff1784864e6aa1921b200bc"
+    },
+    "flash/tt/draft_kernels/rn_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/rn_writer.cpp": "eb6937047e04b829ecb085ed18aa7e3827cab093"
+    },
+    "flash/tt/draft_kernels/rope_rows.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/rope_rows.cpp": "ed53825d3dd6054b254f76387c1c6618002569ea"
+    },
+    "flash/tt/draft_kernels/rp_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/rp_compute.cpp": "146f502892a2e628645756dac88b9883075dfe23"
+    },
+    "flash/tt/draft_kernels/rp_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/rp_reader.cpp": "fe8c7fd6270e22d908170cf0ba505e59133f88f2"
+    },
+    "flash/tt/draft_kernels/rp_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/rp_writer.cpp": "fa8b9e302ba553596b91f03665755100e90b7b03"
+    },
+    "flash/tt/draft_kernels/samp_fin.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/samp_fin.cpp": "c5cc47eed2ae08d42e02ec8a5c9923b82672c7e1"
+    },
+    "flash/tt/draft_kernels/stream4.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/stream4.cpp": "a7f8e351d1e9f1f6fa7a997b640babf320557a09"
+    },
+    "flash/tt/draft_kernels/tc_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/tc_compute.cpp": "a9b34863acdaa2859cdbd0f8fc68ac02ff9bf15a"
+    },
+    "flash/tt/draft_kernels/tm_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/tm_compute.cpp": "e12411a7629924b7028d266d6fa5cf5206e95034"
+    },
+    "flash/tt/draft_kernels/tm_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/tm_reader.cpp": "9453dac8d15aad6e6931d84d502742d14e2a3acd"
+    },
+    "flash/tt/draft_kernels/tm_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/tm_writer.cpp": "24b77edca3211eb05d2272a8e3510833709cf00b"
+    },
+    "flash/tt/draft_kernels/xmm_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/xmm_compute.cpp": "032c3c3ae50f3023165d8c27c79bc2d0a6c8787c"
+    },
+    "flash/tt/draft_kernels/xmm_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/xmm_reader.cpp": "47c30d490730aec61cc78b1d1b8d2b6819dc1b75"
+    },
+    "flash/tt/draft_kernels/xmm_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/draft_kernels/xmm_writer.cpp": "007730491f4fcd7d4c189cbb018f0e2e5c9b3bb8"
+    },
+    "flash/tt/dram_levers.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/dram_levers.py": "2db45be63b3e45657bc5036cee2a49453540a9c9"
+    },
+    "flash/tt/dsv41_model.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/dsv41_model.py": "74c2f5f340de91a6b58f50836c3a4aa85bffa671"
+    },
+    "flash/tt/engram.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/engram.py": "2aaa641526f654694fac438ecdb9f5d3edf4f77b"
+    },
+    "flash/tt/engram_dev.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/engram_dev.py": "a5a4e3bdc4d1dd3f43b7bc717509ed0176e97057"
+    },
+    "flash/tt/engram_hash_kernels/engram_gather_dec.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/engram_hash_kernels/engram_gather_dec.cpp": "1379ad1bb711dc30a9f198f86ff034088dc680db"
+    },
+    "flash/tt/engram_hash_kernels/engram_hash_dec.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/engram_hash_kernels/engram_hash_dec.cpp": "57521658c164ae622173c2d2ebcaa0d3958ddad4"
+    },
+    "flash/tt/engram_native.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/engram_native.py": "8bf7865a4abde7fe19d859b4f3f02293c8b66282"
+    },
+    "flash/tt/engram_ragged.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/engram_ragged.py": "7b3f1c77d4d784b73bf1e537a450429f75e888a3"
+    },
+    "flash/tt/engram_table.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/engram_table.py": "bbe7142ffd050848938e8e951c32d441bd5ac5b1"
+    },
+    "flash/tt/ent_lists.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ent_lists.py": "be61f965e4dc3b72697d5191f05920c31816831c"
+    },
+    "flash/tt/fa_kernels/fa_ids.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fa_kernels/fa_ids.cpp": "3ace113e6431a95c05ad2a12c33abc470c192b2e"
+    },
+    "flash/tt/fa_kernels/fa_idxfin.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fa_kernels/fa_idxfin.cpp": "9ba2fb72141e12a82d3a842395283620f651233a"
+    },
+    "flash/tt/fa_kernels/fa_idxloc.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fa_kernels/fa_idxloc.cpp": "c4f7bbb970caa9bb3b535b318f829cec5d271f41"
+    },
+    "flash/tt/fa_kernels/fa_rope_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fa_kernels/fa_rope_compute.cpp": "36bb441cd74e37f433dbaa04679136e00099fa2b"
+    },
+    "flash/tt/fa_kernels/fa_rope_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fa_kernels/fa_rope_reader.cpp": "b633e878f6ef1fd92cf6bc21077891fb08858425"
+    },
+    "flash/tt/fa_kernels/fa_rope_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fa_kernels/fa_rope_writer.cpp": "e794a3e92ca813199cc866f1c9098e980e1eba26"
+    },
+    "flash/tt/fabric_compat.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fabric_compat.py": "6ae653e0012000e9e882fc4bfa42cfe38699182b"
+    },
+    "flash/tt/fuse_attn.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_attn.py": "3e14f9bcfc79903ead592efcced97b88120cc37f"
+    },
+    "flash/tt/fuse_tail_ar.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_ar.py": "b01f2b04616b825df4d19afe81e0028a9c673334"
+    },
+    "flash/tt/fuse_tail_kernels/ar_comm.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/ar_comm.cpp": "fdaaa290743aca3adf75e815fead5664154f5d0d"
+    },
+    "flash/tt/fuse_tail_kernels/ar_land.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/ar_land.cpp": "913a04d59feec0e11bbab5a8f6547822f8a9ec51"
+    },
+    "flash/tt/fuse_tail_kernels/ar_red_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/ar_red_compute.cpp": "23488d89b3e3244c15bbbe9968fda7582ed1e122"
+    },
+    "flash/tt/fuse_tail_kernels/ar_red_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/ar_red_reader.cpp": "1b893b645f492b478393cb4e714c7684ec5cfc39"
+    },
+    "flash/tt/fuse_tail_kernels/ar_red_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/ar_red_writer.cpp": "c31f5429a717f9868d7b2966ccabefb4e5c81d68"
+    },
+    "flash/tt/fuse_tail_kernels/ft_expand_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/ft_expand_reader.cpp": "66ea103baa62532545fda45345af4bcc2f9899bf"
+    },
+    "flash/tt/fuse_tail_kernels/ft_expand_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/ft_expand_writer.cpp": "e0420c9e882beb94808244e04954cdb498636f33"
+    },
+    "flash/tt/fuse_tail_kernels/fzt_tail_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/fzt_tail_writer.cpp": "0e08ce7c59a92818062b2f7c4fd9f61ba5d804fe"
+    },
+    "flash/tt/fuse_tail_kernels/kft_pf_gate.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/kft_pf_gate.cpp": "634020bceb0e88de68601eb90427bb073b91552f"
+    },
+    "flash/tt/fuse_tail_kernels/kft_pf_only.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/kft_pf_only.cpp": "e3bdbff15df2839c51369697699fd2a3c839f688"
+    },
+    "flash/tt/fuse_tail_kernels/kft_tar_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/kft_tar_compute.cpp": "c4f77d547534c4d88655be336feb56361938ac09"
+    },
+    "flash/tt/fuse_tail_kernels/kft_tar_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/kft_tar_reader.cpp": "1a8d1e40db58a8c9dcd2bf97978d5d504a92545a"
+    },
+    "flash/tt/fuse_tail_kernels/kft_tar_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fuse_tail_kernels/kft_tar_writer.cpp": "b95d326cb992ac40d70cfc3448882850328b30b9"
+    },
+    "flash/tt/fused_engram_gate.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fused_engram_gate.py": "672a2bad25dd4d0a244b49c4760e6682647433cd"
+    },
+    "flash/tt/fused_key_chain.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fused_key_chain.py": "8289a90e2ba1f1301b3adf03803f8fecc545243f"
+    },
+    "flash/tt/fused_norm16.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fused_norm16.py": "2daa330741341483a88f5b6364600afd7b535da6"
+    },
+    "flash/tt/fused_owner_cmp.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fused_owner_cmp.py": "fbc60ea66cafb124f7006a31213fa7c823da96eb"
+    },
+    "flash/tt/fused_step_state.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fused_step_state.py": "28509a1cff1f0503887ada2006c1478dc7cb2652"
+    },
+    "flash/tt/fused_swiglu_glue.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fused_swiglu_glue.py": "1edee33ad388788a8312baee017f6903bfb7d0db"
+    },
+    "flash/tt/fz_sdpa_kc.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fz_sdpa_kc.py": "9a2d553d9a9c2ff2e0e422a5275ae841bc1bb3d1"
+    },
+    "flash/tt/fzd.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/fzd.py": "c8d5e942a7e522e535c5a6e3daa86465ac8d8f43"
+    },
+    "flash/tt/glue_kernels/pkc_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkc_compute.cpp": "b0212d67dda6b2f9a10240af96ceb371346ffe92"
+    },
+    "flash/tt/glue_kernels/pkc_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkc_reader.cpp": "d1e142321c9945dbd4a729e472891f353bd6c66e"
+    },
+    "flash/tt/glue_kernels/pkc_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkc_writer.cpp": "7515ff11795b963ae71da2237cfc3ec42432416a"
+    },
+    "flash/tt/glue_kernels/pkm_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkm_compute.cpp": "cca291d457d3e20a7a8e6a10fa7952ff0591660c"
+    },
+    "flash/tt/glue_kernels/pkm_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkm_reader.cpp": "06397d63f6df015f3241cde3f4cce4f214c8f4ee"
+    },
+    "flash/tt/glue_kernels/pkm_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkm_writer.cpp": "c4342814228e208da410727a67594f19cdf0f88c"
+    },
+    "flash/tt/glue_kernels/pkn_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkn_compute.cpp": "74399b75c73447795b56a99843740e8d4da84d84"
+    },
+    "flash/tt/glue_kernels/pkn_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkn_reader.cpp": "975809480d071359b9dea4cfc3c479c05c253b4c"
+    },
+    "flash/tt/glue_kernels/pkn_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/glue_kernels/pkn_writer.cpp": "516e7947357b1d7bc13e143773b40c0f981ddae0"
+    },
+    "flash/tt/grammar_mask.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/grammar_mask.py": "0ef8bc234b2a3558d1fd3bc4de728ef96b1a20ba"
+    },
+    "flash/tt/h2d.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/h2d.py": "04232c457a6cf429cceb7f1cd49c418267aa9d77"
+    },
+    "flash/tt/host1.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/host1.py": "73a3803ee5e6b9b6e4b06fe8db40a12f6d18660c"
+    },
+    "flash/tt/host_model.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/host_model.py": "9c710edf3cc9b45943322b2a11272db402f92a26"
+    },
+    "flash/tt/hostloop.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/hostloop.py": "9fa065730462a4d15766eafb8803ffe639efafd3"
+    },
+    "flash/tt/hostloop_tl.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/hostloop_tl.py": "b5671b4722989d8b347881077657d9f777fdfdce"
+    },
+    "flash/tt/hostopt.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/hostopt.py": "b6cf8f62f92b550b482371bc1b573a876a36ed65"
+    },
+    "flash/tt/idx_cs_kernels/cs_cand.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_cs_kernels/cs_cand.cpp": "c06d80ab797c8ea0c3f0f367d2dfcb47089d7118"
+    },
+    "flash/tt/idx_cs_kernels/cs_cand_pk.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_cs_kernels/cs_cand_pk.cpp": "32a597d527dce8f48181b25661ac7591af68522a"
+    },
+    "flash/tt/idx_cs_kernels/cs_cand_pk_fast.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_cs_kernels/cs_cand_pk_fast.cpp": "9ac0607ecf5b56ebe6ea26a3ce45a4be29ed77d1"
+    },
+    "flash/tt/idx_cs_kernels/cs_final.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_cs_kernels/cs_final.cpp": "7b50e24d09d3205655654e718109a0d8102e723a"
+    },
+    "flash/tt/idx_kernels/score_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_kernels/score_compute.cpp": "7d19f741b66a1abbf4792efb99264c03e2e52b10"
+    },
+    "flash/tt/idx_kernels/score_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_kernels/score_reader.cpp": "327c5498ba5726d1a663d7c53d5e8583858eae85"
+    },
+    "flash/tt/idx_kernels/score_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_kernels/score_writer.cpp": "552b301c03a88f363745fe1340da226e295e73bf"
+    },
+    "flash/tt/idx_push.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_push.py": "9acf477f28fa3fe0409f35f84ed3e4988a12f87d"
+    },
+    "flash/tt/idx_push_kernels/ag_wait.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_push_kernels/ag_wait.cpp": "bf09920b35d8458ba93cd6033a6c06c1c3f99324"
+    },
+    "flash/tt/idx_push_kernels/cs_sel3.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_push_kernels/cs_sel3.cpp": "b2d11abab688411343b4b0517e21c273ace36e6d"
+    },
+    "flash/tt/idx_push_kernels/cs_wait.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_push_kernels/cs_wait.cpp": "bddb9a91689c402460d17a1d3e52ce6cbf3ebe95"
+    },
+    "flash/tt/idx_push_kernels/qp_comm.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_push_kernels/qp_comm.cpp": "abfa2a79927e2a64ed4226314be0b4a5779a3d61"
+    },
+    "flash/tt/idx_score.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_score.py": "9ec1084ae88c8680db1dfc5552962b0ab19c4dc9"
+    },
+    "flash/tt/idx_sel_kernels/sel_asc.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_sel_kernels/sel_asc.cpp": "b729f2db38b3c295f9dfc4eb31d42bb09fea7560"
+    },
+    "flash/tt/idx_select.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/idx_select.py": "15bf128a46f81e5d2faa08700ef38f905e6e945b"
+    },
+    "flash/tt/image_keys.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/image_keys.py": "b098e865873d24a3b888ccb7734b36fc857b7780"
+    },
+    "flash/tt/image_processor.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/image_processor.py": "ed9621b96863db208686aab8f41a8d0bf6a6fe54"
+    },
+    "flash/tt/indexer.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/indexer.py": "31df13f818f83750305db4184ef2145750748fae"
+    },
+    "flash/tt/indexer_colshard.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/indexer_colshard.py": "068a33ead4e3c12e41e0a9c4c0486427e6e8dfb4"
+    },
+    "flash/tt/kf_attn_p4.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/kf_attn_p4.py": "240f4cec12602a00d9be9e589b8fbe0b49d60376"
+    },
+    "flash/tt/kf_attn_qks.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/kf_attn_qks.py": "ebbb57a7280d18f0674f772a3e1d1c1b8b42354f"
+    },
+    "flash/tt/kft_fpf.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/kft_fpf.py": "e57e4d6ee97b675fd8015d9ef847d6613d5cb640"
+    },
+    "flash/tt/kft_l1probe.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/kft_l1probe.py": "86a8b1426a834f40b1778029893ec9f3f7b3afb5"
+    },
+    "flash/tt/kv_paged.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/kv_paged.py": "0119d0c320f0e270bf431d0d298b8171f9a90471"
+    },
+    "flash/tt/kx_raw_copy.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/kx_raw_copy.py": "301250e2c46ac0f48d27c68a8359983bbdf93ce7"
+    },
+    "flash/tt/l1act.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/l1act.py": "2658fd958debe4fe7118b88d18a1c48a29bfd4d5"
+    },
+    "flash/tt/layer.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/layer.py": "372c1dcfe8378bbe7e87dce5ae842c58468157e5"
+    },
+    "flash/tt/layer_fmt.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/layer_fmt.py": "171323369f2dd3c46e6fe5d0d730d5a71f8e082a"
+    },
+    "flash/tt/lazy_draft.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/lazy_draft.py": "09abeaf2a6c209fd4d3cf166c9a6a46c09092c8d"
+    },
+    "flash/tt/loader.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/loader.py": "bb667d852f8b6d5d607687fc7953093e890b8a52"
+    },
+    "flash/tt/mhc.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc.py": "79ed3a1971dd04860514e4e066ec1c06575f4534"
+    },
+    "flash/tt/mhc_collapse.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_collapse.py": "31c2b45d95f3fe674adfd115ff37fd1d6733959f"
+    },
+    "flash/tt/mhc_ep.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_ep.py": "c6d4ebdc3929f2d67e2d1b44ec2190a4ed2408a2"
+    },
+    "flash/tt/mhc_expand.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_expand.py": "e7b1d22b5f9758889f5a6994dd9ff22bf1b91384"
+    },
+    "flash/tt/mhc_expand2.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_expand2.py": "070b85df0e5eb8b20669ad5e7141ff5935ecfb08"
+    },
+    "flash/tt/mhc_expand3.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_expand3.py": "bc68d284ee47e4f9044b03632eedafb7890261e8"
+    },
+    "flash/tt/mhc_kernels/comb_sk_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/comb_sk_compute.cpp": "6c73196fa91a2239db1fde5fe399d974edcc50ea"
+    },
+    "flash/tt/mhc_kernels/comb_sk_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/comb_sk_reader.cpp": "1e52b4a93f504b639af4443a49cac7ae83ea8d37"
+    },
+    "flash/tt/mhc_kernels/comb_sk_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/comb_sk_writer.cpp": "ac8059ad321673d7f4a079552474b7c15fbac8d7"
+    },
+    "flash/tt/mhc_kernels/ids_sort.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/ids_sort.cpp": "38799a3153fffa698f1ddee51f3a55845bedf65e"
+    },
+    "flash/tt/mhc_kernels/mhc_cn2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_cn2_reader.cpp": "c8cc4ec9565450ad58f147c62b5aab362c0ba738"
+    },
+    "flash/tt/mhc_kernels/mhc_cn2_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_cn2_writer.cpp": "87cc7d2c986fc17b1600e79ef0df70afa8dccfcf"
+    },
+    "flash/tt/mhc_kernels/mhc_cn_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_cn_compute.cpp": "c83ed8919c379d95866d4c498e2a078ab2879747"
+    },
+    "flash/tt/mhc_kernels/mhc_cn_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_cn_reader.cpp": "bd129d140f8d41671ae440697488fa05a0937849"
+    },
+    "flash/tt/mhc_kernels/mhc_cn_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_cn_writer.cpp": "3ca65555bc0261022dcf62b822ddd6fab9408c92"
+    },
+    "flash/tt/mhc_kernels/mhc_collapse_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_collapse_compute.cpp": "6b2a5c104f1593b7c20cb532cc7649155ee96bbd"
+    },
+    "flash/tt/mhc_kernels/mhc_collapse_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_collapse_reader.cpp": "467bf3ed1ae7cc646f7c51ba78fb9fea40715b2f"
+    },
+    "flash/tt/mhc_kernels/mhc_collapse_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_collapse_writer.cpp": "da61a776f903127730ffebeffb73fafb0fd491c4"
+    },
+    "flash/tt/mhc_kernels/mhc_ep_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_ep_compute.cpp": "d33d61ada00ec8faf5b3bff12b974d26526237bf"
+    },
+    "flash/tt/mhc_kernels/mhc_ep_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_ep_reader.cpp": "a2a06b3784c320c6009dd19443098cc812c122e1"
+    },
+    "flash/tt/mhc_kernels/mhc_ep_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_ep_writer.cpp": "5d18e6c5c79bb1de218310b5526dc431520ad548"
+    },
+    "flash/tt/mhc_kernels/mhc_expand2_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand2_compute.cpp": "91fa31bc599e6a2327c29c74c16b00c31fe55b20"
+    },
+    "flash/tt/mhc_kernels/mhc_expand2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand2_reader.cpp": "80b2342e1887def9f628bb9b1aeea0b0f9f04ba4"
+    },
+    "flash/tt/mhc_kernels/mhc_expand2_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand2_writer.cpp": "5b88d36ce2b38f4710a80fc4dea68c048696d827"
+    },
+    "flash/tt/mhc_kernels/mhc_expand3_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand3_writer.cpp": "2b119eebc7bec2d5533b650fd32b9e3865d9799a"
+    },
+    "flash/tt/mhc_kernels/mhc_expand4_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand4_compute.cpp": "a046641714b8cf28b7390600d9f78aa6d52338c2"
+    },
+    "flash/tt/mhc_kernels/mhc_expand4_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand4_writer.cpp": "afa8618c61f25fc22ec252cabf162454953471d7"
+    },
+    "flash/tt/mhc_kernels/mhc_expand5_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand5_reader.cpp": "7e8529e9938dde23a441106455762c2c4b164620"
+    },
+    "flash/tt/mhc_kernels/mhc_expand5_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand5_writer.cpp": "d581a08f339808776a0150870a023c415d65d4e1"
+    },
+    "flash/tt/mhc_kernels/mhc_expand_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand_compute.cpp": "7902718e4564280c45b7906e0345cc42e2fc1041"
+    },
+    "flash/tt/mhc_kernels/mhc_expand_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand_reader.cpp": "d3f2aa091abcccf615888879bd8e5eabdc39dd61"
+    },
+    "flash/tt/mhc_kernels/mhc_expand_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_expand_writer.cpp": "03981f1774758ed1826570546adf689d27de749c"
+    },
+    "flash/tt/mhc_kernels/mhc_fz_preader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_fz_preader.cpp": "81f39e6a4643bea8874b1e2d17686ed93eda5aa1"
+    },
+    "flash/tt/mhc_kernels/mhc_fz_pwriter.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_fz_pwriter.cpp": "69b69fb0303f8667ec2112533b6aab3a309ade93"
+    },
+    "flash/tt/mhc_kernels/mhc_lf_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_lf_compute.cpp": "fc6aec5bb6a2902d565fed008a776655e8d56392"
+    },
+    "flash/tt/mhc_kernels/mhc_lf_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_lf_reader.cpp": "8eb84877eb422595d534ba1bfa88deeec004d0d8"
+    },
+    "flash/tt/mhc_kernels/mhc_norm_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_norm_compute.cpp": "29801960235e4733ab2a2862f05a42cbe64af255"
+    },
+    "flash/tt/mhc_kernels/mhc_norm_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_norm_reader.cpp": "7119bd26b7a93eca09ba2f8a4f5856cd0252bfb7"
+    },
+    "flash/tt/mhc_kernels/mhc_norm_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_norm_writer.cpp": "afe4a04c98c08707a8f28edaaa45c9b21d9285cc"
+    },
+    "flash/tt/mhc_kernels/mhc_post2_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post2_compute.cpp": "59da996641cb2240827dde71cee2b4d10f2ce3e1"
+    },
+    "flash/tt/mhc_kernels/mhc_post2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post2_reader.cpp": "725fa4fd9a39002d829466a44b06773539162894"
+    },
+    "flash/tt/mhc_kernels/mhc_post2_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post2_writer.cpp": "7d68ac7ab4aeeafa1b5212c2b20f181a9580edca"
+    },
+    "flash/tt/mhc_kernels/mhc_post3_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post3_reader.cpp": "d4737727a3bde2e95673763dbad047be14ee0c92"
+    },
+    "flash/tt/mhc_kernels/mhc_post4_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post4_writer.cpp": "4b0459c95daeef1f314f1a1b82dcc5a53e43eeb7"
+    },
+    "flash/tt/mhc_kernels/mhc_post_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post_compute.cpp": "28fd7c15aef7cfae1a8b7fac13a35a4889bf9b2b"
+    },
+    "flash/tt/mhc_kernels/mhc_post_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post_reader.cpp": "6ce729b557032f94b8c13be941e673d130e18cdf"
+    },
+    "flash/tt/mhc_kernels/mhc_post_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_post_writer.cpp": "3234b233eb47a075474d5ab83f97fb1022e2f9d9"
+    },
+    "flash/tt/mhc_kernels/mhc_proj2_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj2_compute.cpp": "b33f2f211dab2c4b5205fd38321688e5abd5d45b"
+    },
+    "flash/tt/mhc_kernels/mhc_proj2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj2_reader.cpp": "3d677c4a69be003d27431a64403032572e309bca"
+    },
+    "flash/tt/mhc_kernels/mhc_proj2_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj2_writer.cpp": "2292438fe5c653a0856259ca7371d89eb8242190"
+    },
+    "flash/tt/mhc_kernels/mhc_proj3_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj3_compute.cpp": "82afeb59e86bb29829fbb20eeaf61a86af85aac9"
+    },
+    "flash/tt/mhc_kernels/mhc_proj3_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj3_reader.cpp": "ecb6036057c02acf46256d7d681f7f086bd98c0a"
+    },
+    "flash/tt/mhc_kernels/mhc_proj3_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj3_writer.cpp": "be3963fc8259b0c2290659cd611d428600ff289c"
+    },
+    "flash/tt/mhc_kernels/mhc_proj4_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj4_writer.cpp": "e17a85c8a45833aecfa185c2019dead47fd33013"
+    },
+    "flash/tt/mhc_kernels/mhc_proj5_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj5_compute.cpp": "9e71249c2ffab977b6b8afd8b2f486cda8738a7d"
+    },
+    "flash/tt/mhc_kernels/mhc_proj5_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj5_reader.cpp": "afe11f6cc0ff7b15de5be22267d618c4a86dd4cc"
+    },
+    "flash/tt/mhc_kernels/mhc_proj_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj_compute.cpp": "d78012e5a82c2cea54e8f3cc8bf826c4b5805fbb"
+    },
+    "flash/tt/mhc_kernels/mhc_proj_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj_reader.cpp": "9b1805ac5b463ce82d4803dc540703c45aecf029"
+    },
+    "flash/tt/mhc_kernels/mhc_proj_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_proj_writer.cpp": "a5e6a9a445d5426a2090992d7cecaa4b95f953af"
+    },
+    "flash/tt/mhc_kernels/mhc_sinkhorn_sfpu.h": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/mhc_sinkhorn_sfpu.h": "b03736f0f16acc7cd0b8dbb3c2b484766f6c2e06"
+    },
+    "flash/tt/mhc_kernels/pair_select.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/pair_select.cpp": "b254926b3ed5d846c73c9e61d308aab237ef0f37"
+    },
+    "flash/tt/mhc_kernels/pk_comb_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/pk_comb_compute.cpp": "c627cb69be1b5d2b6dd275bb9be297953704196e"
+    },
+    "flash/tt/mhc_kernels/pk_comb_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/pk_comb_reader.cpp": "d9006eb28bf50dbe36bc750f8291baa88150eef3"
+    },
+    "flash/tt/mhc_kernels/pk_comb_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/pk_comb_writer.cpp": "c8d6ce530fd002b0ebe6455526140389648f05ac"
+    },
+    "flash/tt/mhc_kernels/pk_proj_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/pk_proj_compute.cpp": "0a759781e1b0650cc251a646a62dc12c9164013f"
+    },
+    "flash/tt/mhc_kernels/pk_proj_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/pk_proj_reader.cpp": "786ebe350e0e74916bf617770d0859ba6273aeec"
+    },
+    "flash/tt/mhc_kernels/pk_proj_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/pk_proj_writer.cpp": "7d236ad4897ce71e32892e3a584e5150a387272d"
+    },
+    "flash/tt/mhc_kernels/router_fused_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/router_fused_writer.cpp": "c626357b43df1cc7d1c021e51d8ac2c564a78619"
+    },
+    "flash/tt/mhc_kernels/router_mm_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/router_mm_compute.cpp": "15dde93e71ed8ca224386ab19ddf475884b512d3"
+    },
+    "flash/tt/mhc_kernels/router_mm_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/router_mm_reader.cpp": "bcf57fd5f0778325cea2f31795626e3ede870461"
+    },
+    "flash/tt/mhc_kernels/router_select.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_kernels/router_select.cpp": "afe01b3bae88cdeb01347f539f0a697adb72a99a"
+    },
+    "flash/tt/mhc_lane.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_lane.py": "36127514abb6e30cf857385f40ec65bcfeda2ad4"
+    },
+    "flash/tt/mhc_mixes.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_mixes.py": "ffd755150e480260fb83805d169fb50f8dde2284"
+    },
+    "flash/tt/mhc_mixes2.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_mixes2.py": "7c4591802a3316e885458ad97b4b6f7f9b41c5d4"
+    },
+    "flash/tt/mhc_packed.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_packed.py": "fe5bc74d732e8340d23f5ea98c1b7e6b270c73a5"
+    },
+    "flash/tt/mhc_pre.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_pre.py": "cb11ada26dded3a10180f164cc570b9b6ce75d13"
+    },
+    "flash/tt/mhc_stream_pool.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/mhc_stream_pool.py": "4eceb6f0a6a8ebfb1dc0c777ab2d7acc01051a85"
+    },
+    "flash/tt/model.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/model.py": "06d0e5c842a42dada2eb744f591cfe6c28086522"
+    },
+    "flash/tt/model_args.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/model_args.py": "907751b53c09ec3f523241ed078efa69ace682b7"
+    },
+    "flash/tt/moe_block.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_block.py": "a3fe86e5528cd4f5cbc8b46c0480f92d1cb7707c"
+    },
+    "flash/tt/moe_overlap.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_overlap.py": "e7b99bf86182b597cf643a63d2c6b6fa9f0e2a39"
+    },
+    "flash/tt/moe_place.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_place.py": "faca26b3b505f239d5245a27c2022baa3d46c469"
+    },
+    "flash/tt/moe_rc.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_rc.py": "2fadad0b2fa05950058dc41b03762ae7b15ebabf"
+    },
+    "flash/tt/moe_rc_kernels/rc_choice.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_rc_kernels/rc_choice.cpp": "3f50e97f4657b053ac55bfe129f77d8b8b05f0b9"
+    },
+    "flash/tt/moe_rc_kernels/rc_copy.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_rc_kernels/rc_copy.cpp": "fcbcfe127fe916563d9f60054f6f0fb184a05868"
+    },
+    "flash/tt/moe_tail.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_tail.py": "9c797fb64ffd65687d252a88b5210eb208e9e201"
+    },
+    "flash/tt/moe_tail_kernels/moe_tail2_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_tail_kernels/moe_tail2_compute.cpp": "ce1fc745ffb891e0a843e2e71773b445a3e0c9ac"
+    },
+    "flash/tt/moe_tail_kernels/moe_tail2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_tail_kernels/moe_tail2_reader.cpp": "a4c1688c3db83e7b1bdabaf04f0f7af2c2d418f2"
+    },
+    "flash/tt/moe_tail_kernels/moe_tail_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_tail_kernels/moe_tail_compute.cpp": "26258fcc8bf921bbdf838b067228c6af1f2a024e"
+    },
+    "flash/tt/moe_tail_kernels/moe_tail_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_tail_kernels/moe_tail_reader.cpp": "f55b76810564946b3cee017e4f58dde12aeae849"
+    },
+    "flash/tt/moe_tail_kernels/moe_tail_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_tail_kernels/moe_tail_writer.cpp": "2ea190fa203e0eb8d54384c1f2625d9cf9ffef23"
+    },
+    "flash/tt/moe_weights.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/moe_weights.py": "bfb93e60b2b7cb445969610d99e3f5da0777ee6f"
+    },
+    "flash/tt/ol_idx.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_idx.py": "99c595c9cc8b12c117e5cd43026e6d39cb81c362"
+    },
+    "flash/tt/ol_kappend.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kappend.py": "618100437776cfce6476d59d44d6365e22e6c2ab"
+    },
+    "flash/tt/ol_kernels/cs_cand_fast.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/cs_cand_fast.cpp": "d2f44bce06180a1a022e1c58ac460cf7c1efc202"
+    },
+    "flash/tt/ol_kernels/fp4n_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/fp4n_compute.cpp": "c46f0b3063edc199fcf7aea7a5b3c691d8aadbcc"
+    },
+    "flash/tt/ol_kernels/fp4n_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/fp4n_reader.cpp": "b6cde05f4dddcbc3e453630e3d916a286efff32c"
+    },
+    "flash/tt/ol_kernels/fp4n_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/fp4n_writer.cpp": "ed3a3c21900e18fa735831d00da01d19481de28b"
+    },
+    "flash/tt/ol_kernels/ids_sort_bm.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/ids_sort_bm.cpp": "425a86d2c5bc997488d50a921f632342c0edb956"
+    },
+    "flash/tt/ol_kernels/ka_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/ka_compute.cpp": "8d261da0a18994bfc35312ac45af962ae9d232d7"
+    },
+    "flash/tt/ol_kernels/ka_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/ka_reader.cpp": "51b02721cfed06cb17e63f7ca1b13e9f9b968262"
+    },
+    "flash/tt/ol_kernels/ka_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/ka_writer.cpp": "7e7e6c027e8be4e9b28bec8c78172e9c0ed453c4"
+    },
+    "flash/tt/ol_kernels/keyrows_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/keyrows_writer.cpp": "70d273b0a007e916542f5f3079d745d3db721714"
+    },
+    "flash/tt/ol_kernels/ol_zones.h": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/ol_zones.h": "8b4f115b5ff8f5647a44abd859f0eb289af867fd"
+    },
+    "flash/tt/ol_kernels/post2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/post2_reader.cpp": "dd7d604a1863e4c6d4528a9360da72a2bce5bb2c"
+    },
+    "flash/tt/ol_kernels/qpost2_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/qpost2_compute.cpp": "c7ce6448523a69ca367ef0cbf59875473cf15511"
+    },
+    "flash/tt/ol_kernels/qpost2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/qpost2_reader.cpp": "d45ddb8db1467b8df7fa5c841de3f14d399642f8"
+    },
+    "flash/tt/ol_kernels/qpost_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/qpost_compute.cpp": "dccd69753a4eebe767fbdfc7de83c6b7c8e6f01a"
+    },
+    "flash/tt/ol_kernels/qpost_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/qpost_reader.cpp": "ce0ab1c8a3f88c21cf05781962b67e297d50c736"
+    },
+    "flash/tt/ol_kernels/qpost_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/qpost_writer.cpp": "0d1069fbe5462f7c38515ff626bc72bfa23c6b1e"
+    },
+    "flash/tt/ol_kernels/score2/score_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/score2/score_compute.cpp": "91e59148f2a8f91177bc04ae1daceff56336fab8"
+    },
+    "flash/tt/ol_kernels/score2/score_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/score2/score_reader.cpp": "9a2370e88ea0410aab8b4d35b2c76d4257a4366d"
+    },
+    "flash/tt/ol_kernels/score2/score_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/score2/score_writer.cpp": "4519e228da329ccf6013af3eebbffbed802b941b"
+    },
+    "flash/tt/ol_kernels/score3/score_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/score3/score_reader.cpp": "dc6d744885e6cecba2a7da2977f881cecce8ee62"
+    },
+    "flash/tt/ol_kernels/score3/score_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ol_kernels/score3/score_writer.cpp": "d24047f6daf82982595d03faeb79fb8f69ec1d66"
+    },
+    "flash/tt/overlap_kernels/ent_lists.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/overlap_kernels/ent_lists.cpp": "581ac182d5d832f803c96b77ff7eab7ccfdb5f47"
+    },
+    "flash/tt/ovl_kernels/ovl_pf.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ovl_kernels/ovl_pf.cpp": "b403380da61b993edd0301dd8f8948eaede32ab6"
+    },
+    "flash/tt/ovl_pf.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ovl_pf.py": "e1ae808c667caaf11ce08365a42ffe76cb2f8eb4"
+    },
+    "flash/tt/ovl_shmoe.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ovl_shmoe.py": "9f80f44a7d04e8e748157376a87b67e7190a9082"
+    },
+    "flash/tt/p_apc.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/p_apc.py": "f16e27bd1a48764db4ed2fbe13709f2a35df1506"
+    },
+    "flash/tt/p_store.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/p_store.py": "acd8c01dc60464b20abf1d4477911299ca291cac"
+    },
+    "flash/tt/p_tail.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/p_tail.py": "814896ae8663cac13c2538ff94425835d61de3e0"
+    },
+    "flash/tt/p_views.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/p_views.py": "b9c71dae0a93d540750d0d54a878ce868c94c896"
+    },
+    "flash/tt/p_vision.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/p_vision.py": "d4afc78003a08ef8a62b498b3cd7a8aedcddf7a8"
+    },
+    "flash/tt/paged_attention.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_attention.py": "bda4443844d4c3bb90a26836106452b31dfe6711"
+    },
+    "flash/tt/paged_kernels/halo_copy.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/halo_copy.cpp": "54d7e8339c4aec38dc50b643cb03c5b839fc332e"
+    },
+    "flash/tt/paged_kernels/halo_rows.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/halo_rows.cpp": "9a7092ab1c383a5e4303d3d39cbebcf0277f339a"
+    },
+    "flash/tt/paged_kernels/key_append.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/key_append.cpp": "978a854be681a708bf8a7a6fd463718933dff20c"
+    },
+    "flash/tt/paged_kernels/key_blocks.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/key_blocks.cpp": "0d2faa100a301792c134141d539f38b3d2f9e8b1"
+    },
+    "flash/tt/paged_kernels/key_load.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/key_load.cpp": "53799f1a87b5a6b39d8fa0687aaf76f1c80537af"
+    },
+    "flash/tt/paged_kernels/key_save.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/key_save.cpp": "8ca4e3f780ef2b0f92723684d933aa88d07ca29b"
+    },
+    "flash/tt/paged_kernels/paged_kv_step.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/paged_kv_step.cpp": "6b440877aef096c34e54f3ab1e6f23f55d732751"
+    },
+    "flash/tt/paged_kernels/paged_kv_step_split.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/paged_kv_step_split.cpp": "45e69fc37d83d7fe48a2a4398fbe34a292df8ab8"
+    },
+    "flash/tt/paged_kernels/prefill_id_translate.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/prefill_id_translate.cpp": "01294c032be38d2184e1fd7e00ba3c736fb5e472"
+    },
+    "flash/tt/paged_kernels/prefill_id_translate_single.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/prefill_id_translate_single.cpp": "eef92da267d5780bbef5050667f923afc1616e3c"
+    },
+    "flash/tt/paged_kernels/row_copy_multi.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_copy_multi.cpp": "2fef29a2a87f94d7fd284edd840082f6b4c0d660"
+    },
+    "flash/tt/paged_kernels/row_copy_offs.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_copy_offs.cpp": "ae3b0f839cb8385ad72dcf545c2451aaeba96bc9"
+    },
+    "flash/tt/paged_kernels/row_copy_raw_v2.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_copy_raw_v2.cpp": "1531d0e417c7a0eb183221005f9cf1bc60ddbe59"
+    },
+    "flash/tt/paged_kernels/row_copy_runs.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_copy_runs.cpp": "d8884c6c4e2b1287e305a7598efb60152be8613d"
+    },
+    "flash/tt/paged_kernels/row_gather.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_gather.cpp": "b96886697d64da9e959f1e7ceda785c5d84190e1"
+    },
+    "flash/tt/paged_kernels/row_gather_raw.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_gather_raw.cpp": "25b1b0208c2e5f5ed0af671211be0280d7d14f10"
+    },
+    "flash/tt/paged_kernels/row_scatter.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_scatter.cpp": "b60d4c9077bc4f96f24cdc87ec1c5b4148dc607b"
+    },
+    "flash/tt/paged_kernels/row_scatter_lut.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/row_scatter_lut.cpp": "86ff028901999af6f1caf6ebfd47a518449d6ebb"
+    },
+    "flash/tt/paged_kernels/slot_copy.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_kernels/slot_copy.cpp": "09ba63dccc593c0a0ae5d5a709f864c07fb9144c"
+    },
+    "flash/tt/paged_ops.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/paged_ops.py": "0f1f519d7cd704d4982fa17104f1cea7a7410a88"
+    },
+    "flash/tt/pair_select.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pair_select.py": "2d25194132a810bc1e1ef6c4983a16eb16c2288a"
+    },
+    "flash/tt/pf_fp4.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_fp4.py": "75c8db6bc400b1743ef9ef3d72ea0e4dd70e9291"
+    },
+    "flash/tt/pf_glue.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_glue.py": "131587c434b4711f46b29f55b7da2e5da0464aec"
+    },
+    "flash/tt/pf_kernels/cat_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/cat_reader.cpp": "378af07c56bad27f6b63ffb2467007082941d463"
+    },
+    "flash/tt/pf_kernels/cat_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/cat_writer.cpp": "fc5f1128af1f3b3cbeda0e6e060b4617734cdc5f"
+    },
+    "flash/tt/pf_kernels/fp4_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/fp4_compute.cpp": "8c45428c7cf84c68db7b9f9403c81e7b75005a50"
+    },
+    "flash/tt/pf_kernels/fp4_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/fp4_reader.cpp": "5e6ef85c9341897584b645089d7529848a0dfeb8"
+    },
+    "flash/tt/pf_kernels/fp4_sfpu.h": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/fp4_sfpu.h": "a3c2bd1905c220cdbf88ec52418422e0c8d81ad9"
+    },
+    "flash/tt/pf_kernels/fp4_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/fp4_writer.cpp": "2b24e0b06f02726a677feeae770da410676f43ad"
+    },
+    "flash/tt/pf_kernels/idx_build.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/idx_build.cpp": "b9afa780bdd41c6d0e07a2f77879f9ecc630eeb4"
+    },
+    "flash/tt/pf_kernels/retile_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/retile_compute.cpp": "6a34952a0eb1bc0dd5a543c2c2a2c7211ed299e0"
+    },
+    "flash/tt/pf_kernels/retile_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/retile_reader.cpp": "1d8d930ac0802e563bae40d9cae7c94f443e55d6"
+    },
+    "flash/tt/pf_kernels/retile_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_kernels/retile_writer.cpp": "c5bd6de1ec3032b26b9da78299283b7e8926aa2f"
+    },
+    "flash/tt/pf_retile.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_retile.py": "4b71e68d931333dd1337b3270f2c93e906a34204"
+    },
+    "flash/tt/pf_tune.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_tune.py": "8c4c95c8f2525fde128c0f225bbfd3822415518c"
+    },
+    "flash/tt/pf_up1.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pf_up1.py": "345888dd951fe59c21eddddc21e49b89350f10ae"
+    },
+    "flash/tt/ph_flags.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ph_flags.py": "8d3db80dfa4a5db1356eb3c26ff124628ccf6da6"
+    },
+    "flash/tt/ph_keys.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ph_keys.py": "1601e60761cd29d4f3e671501b96f4802ca16a8e"
+    },
+    "flash/tt/ph_l4.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/ph_l4.py": "0574ce505645200c82938d19397dfd616ffcfa0f"
+    },
+    "flash/tt/pone_wire.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/pone_wire.py": "fd9b97433fbd903bef05799362eec3d35e1f07c6"
+    },
+    "flash/tt/prefill_attention.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_attention.py": "4bcc656dcf8a8d335599763ee7a9130d2f99ca9e"
+    },
+    "flash/tt/prefill_dyn.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_dyn.py": "e4dceaf90dac3ba2f6130d5f62d7f7dc06296cb0"
+    },
+    "flash/tt/prefill_handoff.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_handoff.py": "ab41faa72db4031a35ecca0d5e29c7983c9ee557"
+    },
+    "flash/tt/prefill_layer.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_layer.py": "9b28516a2eca89746792b6d5d6df2bd610bf40a3"
+    },
+    "flash/tt/prefill_model.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_model.py": "ffa53d3c8263a6c52ef04d3a09b31fa0da1d79f4"
+    },
+    "flash/tt/prefill_paged.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_paged.py": "bf58421ae267e70512bea3cf3032c9e6e4fa9741"
+    },
+    "flash/tt/prefill_single.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_single.py": "182940d1530317cd33805bb9a6ef30de1ef9320a"
+    },
+    "flash/tt/prefill_sparse.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_sparse.py": "bb05bf14709ba7e7ff5d319fec83fca3a137cc2f"
+    },
+    "flash/tt/prefill_taps.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_taps.py": "bc8fdadba4d7ec80726ee77a21237d3a6e3d0ced"
+    },
+    "flash/tt/prefill_unified_moe.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_unified_moe.py": "e66ed674b5b41b452d6e02f08cb79848a068f296"
+    },
+    "flash/tt/prefill_waves.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefill_waves.py": "dcd2f68ed17363ea6e5fdde099edaaac718475b5"
+    },
+    "flash/tt/prefix_cache.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/prefix_cache.py": "f10a985ad666b3294cc6242b6c795610721ec5b1"
+    },
+    "flash/tt/qk_norm.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/qk_norm.py": "0afac87c1f0037d5a110a0f994d7c3d8e17904a2"
+    },
+    "flash/tt/qkh_kvstep.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/qkh_kvstep.py": "324328d50c024ef6c421b46dc0cfe92ac839f948"
+    },
+    "flash/tt/reconfigure.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/reconfigure.py": "3af69475421d750bfee684c259a452db6a287221"
+    },
+    "flash/tt/replay_cfg.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/replay_cfg.py": "46fe4f2b9eb34906b96356bda89c6770fbfc9838"
+    },
+    "flash/tt/rope_compact.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/rope_compact.py": "814d4fd5bf670f445e9ef47f28fcd55b083ab3de"
+    },
+    "flash/tt/round_timeline.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/round_timeline.py": "d3dc466c7c665f100b0c665b16113d92e188b932"
+    },
+    "flash/tt/router.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/router.py": "525bc7ec85dca454b54c5606da9cc578caa75689"
+    },
+    "flash/tt/router_mm.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/router_mm.py": "99559b818a2eb6f829ca9106c6c7400796989e2a"
+    },
+    "flash/tt/router_select.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/router_select.py": "9c4289d9a9d03cd163975f6bc1000d0f38415ce8"
+    },
+    "flash/tt/router_shared.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/router_shared.py": "e5fd18c326b8f799e1de422fb5bda443ce7a810a"
+    },
+    "flash/tt/sdpa2.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sdpa2.py": "1da3ac348a0c256337a8ffc36b673f5afa3cb314"
+    },
+    "flash/tt/sdpa2_kernels/s2_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sdpa2_kernels/s2_compute.cpp": "3a358c5a6b8c9f4316dface18166258e1fd15fad"
+    },
+    "flash/tt/sdpa2_kernels/s2_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sdpa2_kernels/s2_reader.cpp": "2046e4ecf1175f2ad71f621243bcf90a477b7f82"
+    },
+    "flash/tt/sdpa2_kernels/s2_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sdpa2_kernels/s2_writer.cpp": "9827816afdd44bf4d54bcf957d0798e691394705"
+    },
+    "flash/tt/shared_expert.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/shared_expert.py": "c6cbb2f25399d08a6250c787dd21e6116ca69828"
+    },
+    "flash/tt/shared_expert_tp.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/shared_expert_tp.py": "068d77b2c133bdda82c1105be61f3bde5aa534c1"
+    },
+    "flash/tt/shared_expert_v2.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/shared_expert_v2.py": "06dfc1a4f2879b08887f1d7589d29a8145ece0d9"
+    },
+    "flash/tt/shared_sampler.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/shared_sampler.py": "c612c992edd4ca5b3cb0eb8223bdb28473525dd8"
+    },
+    "flash/tt/skinny.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny.py": "e886b9e021fe936b0938e00098bc6f8aa5c99c03"
+    },
+    "flash/tt/skinny_kernels/sk_mm.hpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_kernels/sk_mm.hpp": "f9591daed927b6b99d1d37eab145cb22b6ca494b"
+    },
+    "flash/tt/skinny_kernels/sk_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_kernels/sk_reader.cpp": "9579535f27ccf1e92ea84b5113a70b989dad1f5b"
+    },
+    "flash/tt/skinny_kernels/sk_sh_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_kernels/sk_sh_compute.cpp": "980ed0c2b74cfe6b8a6819013f0962fe352e89dc"
+    },
+    "flash/tt/skinny_kernels/sk_sh_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_kernels/sk_sh_writer.cpp": "9a1f5fd3745ec36a8e1ffcd43cffa9e537534698"
+    },
+    "flash/tt/skinny_kernels/sk_woab_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_kernels/sk_woab_compute.cpp": "872269d8063ca0bd009243875b1c035c30a3a669"
+    },
+    "flash/tt/skinny_kernels/sk_woab_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_kernels/sk_woab_writer.cpp": "d68ecfcf7a3cd5e918913a479b6f6ab90a100f22"
+    },
+    "flash/tt/skinny_kernels/stream_rt.hpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_kernels/stream_rt.hpp": "5d22b8b7c8e73a4cc9da2af677f76f5b6a5ab10d"
+    },
+    "flash/tt/skinny_shared.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/skinny_shared.py": "968a1f5f66a8baecc6769d32e767632b540bcff3"
+    },
+    "flash/tt/slot_buckets.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/slot_buckets.py": "32ca9019078cac5b83aa57ab0d6b8ffe8be9566a"
+    },
+    "flash/tt/sparse_split.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sparse_split.py": "f774a9113e47c09e8668238b818af1e39192ab3a"
+    },
+    "flash/tt/sparse_split_kernels/ssplit_common.hpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sparse_split_kernels/ssplit_common.hpp": "34244902144f12be23c42172670e22bf209b0c52"
+    },
+    "flash/tt/sparse_split_kernels/ssplit_compute.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sparse_split_kernels/ssplit_compute.cpp": "40236cb8e765a569767946bc3f3009807815342f"
+    },
+    "flash/tt/sparse_split_kernels/ssplit_gather.hpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sparse_split_kernels/ssplit_gather.hpp": "219ef16c9ff68562945e64c5a2e5e07d42b40650"
+    },
+    "flash/tt/sparse_split_kernels/ssplit_reader.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sparse_split_kernels/ssplit_reader.cpp": "a09ed651ae5002bc06d76f08dfc379b737070057"
+    },
+    "flash/tt/sparse_split_kernels/ssplit_writer.cpp": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/sparse_split_kernels/ssplit_writer.cpp": "19a8de90c73eb7a481f9d6b5ebdcefa07a086412"
+    },
+    "flash/tt/spec_adapt.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/spec_adapt.py": "d1734207eabedb6e2280aaa3f062c208820838e0"
+    },
+    "flash/tt/spec_attention.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/spec_attention.py": "46a8fa841e3193c8da48694c7596380d2a9b88f6"
+    },
+    "flash/tt/spec_paged.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/spec_paged.py": "69bf8c5dc9909685eb38723e47de152154c00860"
+    },
+    "flash/tt/spec_policy.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/spec_policy.py": "ca81e280862d2c8f317d45f84f3f5549dd61f9fa"
+    },
+    "flash/tt/spec_state.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/spec_state.py": "cab880ffffb9cdfc857341369d9d7e2e99b1f060"
+    },
+    "flash/tt/specso.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/specso.py": "d065b005c62eb73ed3fee425f8597236b0b85a10"
+    },
+    "flash/tt/srv292.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/srv292.py": "5b61e49e964c459cce176e9821a8b5e8cea61dec"
+    },
+    "flash/tt/step_state.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/step_state.py": "c42638855213df51e1d2ae194700d74d583e944a"
+    },
+    "flash/tt/trace_alloc_diag.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/trace_alloc_diag.py": "b365a8b1e066a994b0d193ef91b55e7b2f1398e9"
+    },
+    "flash/tt/trace_dump.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/trace_dump.py": "43913022b8690f57bafdc532a0d17fdbaa53b6bc"
+    },
+    "flash/tt/uni_policy.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/uni_policy.py": "572c27a887f51dd9b9f40c38c595ab6e973445b5"
+    },
+    "flash/tt/vision.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/vision.py": "69088e845ca06242655d6d4eac7e9bc45aa0cd88"
+    },
+    "flash/tt/vision_args.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/vision_args.py": "32bfad4e001107f0ae8747bcf8cbd218b4505d2b"
+    },
+    "flash/tt/vision_prompt.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/vision_prompt.py": "95ed838f10e1e0055d0a0897b09f2bdf1aba91f3"
+    },
+    "flash/tt/vision_state.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/vision_state.py": "8d8204c8fe55736e1be4f385668f51534e023841"
+    },
+    "flash/tt/vision_vllm.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/vision_vllm.py": "15a4414551e1f6da7a8885a759b8bec34a573108"
+    },
+    "flash/tt/vllm_state.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/vllm_state.py": "032ad231f509f5495c97332fb72c74f20f19e26a"
+    },
+    "flash/tt/xrow_d2d.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/xrow_d2d.py": "3209e0963254cba70296046feda3608e06da364d"
+    },
+    "flash/tt/xrow_ops.py": {
+      "models/demos/blackhole/deepseek_v41_flash/tt/xrow_ops.py": "d14a76d959247ace42084e35a0971863560c1f5c"
+    },
+    "flash/vllm_config/chat_template.jinja": {
+      "models/demos/blackhole/deepseek_v41_flash/vllm_config/chat_template.jinja": "4bba09ca135c358978ded8330d724cff24ddeb12"
+    },
+    "flash/vllm_config/config.json": {
+      "models/demos/blackhole/deepseek_v41_flash/vllm_config/config.json": "dd3951d85a77eccebc57b5283b967ab4327e9540"
+    },
+    "flash_d_p/__init__.py": {
+      "models/demos/deepseek_v41_flash_d_p/__init__.py": "9a626dc3b86c80003f516adc2319d8b5d5849bfe"
+    },
+    "flash_d_p/bringup/__init__.py": {
+      "models/demos/deepseek_v41_flash_d_p/bringup/__init__.py": "9a626dc3b86c80003f516adc2319d8b5d5849bfe"
+    },
+    "flash_d_p/bringup/hooks.py": {
+      "models/demos/deepseek_v41_flash_d_p/bringup/hooks.py": "5803941f2ffd73fa4b46ec1aca365d638e649500"
+    },
+    "flash_d_p/bringup/ledgers/galaxy_8x4-full/spec_p7pfab_4x8.yaml": {
+      "models/demos/deepseek_v41_flash_d_p/bringup/ledgers/galaxy_8x4-full/spec_p7pfab_4x8.yaml": "fdcebe3cf56d14f2de70ff14666dae7ed70949a3"
+    },
+    "flash_d_p/bringup/spec.yaml": {
+      "models/demos/deepseek_v41_flash_d_p/bringup/spec.yaml": "368b537b51a653e42641b737e5f989e2c190bfbe"
+    },
+    "flash_d_p/reference/__init__.py": {
+      "models/demos/deepseek_v41_flash_d_p/reference/__init__.py": "9a626dc3b86c80003f516adc2319d8b5d5849bfe"
+    },
+    "flash_d_p/reference/ds41_ref.py": {
+      "models/demos/deepseek_v41_flash_d_p/reference/ds41_ref.py": "6b72d7cb207d8765eb6d3ebd1aa1f96d19845760"
+    },
+    "flash_d_p/reference/kernels.py": {
+      "models/demos/deepseek_v41_flash_d_p/reference/kernels.py": "a24b53812f48510694341d4d2aec1fe12d50632a"
+    },
+    "flash_d_p/reference/ngram.py": {
+      "models/demos/deepseek_v41_flash_d_p/reference/ngram.py": "07451359b606ceb60a2824644c17c055001f8c73"
+    },
+    "flash_d_p/reference/weights.py": {
+      "models/demos/deepseek_v41_flash_d_p/reference/weights.py": "4d383477ae4d74905863ec684d6a566eb69edc9a"
+    },
+    "flash_d_p/tt/__init__.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/__init__.py": "9a626dc3b86c80003f516adc2319d8b5d5849bfe"
+    },
+    "flash_d_p/tt/attention.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/attention.py": "a11d7dbe2fc3ebdf8c6b313203777214c14ad301"
+    },
+    "flash_d_p/tt/cand_bias.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/cand_bias.py": "05d2a99e7338e0c0fe45c801ca03b190a3f22e44"
+    },
+    "flash_d_p/tt/ccl.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/ccl.py": "bba483cc6e1f7d9e874bdbaa7c5f42885a1f2b74"
+    },
+    "flash_d_p/tt/chunk_scalars.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/chunk_scalars.py": "4adbb6ca0f6643581d3b16acd603ee036a0a9a26"
+    },
+    "flash_d_p/tt/collapse.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/collapse.py": "a8c04e2ffc202b030cb016bdff15b84e25a68a54"
+    },
+    "flash_d_p/tt/combine_arena.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/combine_arena.py": "d8bd9bf9699466fe60299ff4efd86611524ab2d1"
+    },
+    "flash_d_p/tt/common.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/common.py": "0ff8f8ce9b000a19a279ffad004a9e5c7453d02b"
+    },
+    "flash_d_p/tt/compressor.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/compressor.py": "f98909a138d1dcadc8c6e9ec15aa89b366104ddd"
+    },
+    "flash_d_p/tt/cores.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/cores.py": "0e69db6e85c432327eff25484e0cd5f1f854a1c8"
+    },
+    "flash_d_p/tt/csrc/engram_host.cpp": {
+      "models/demos/deepseek_v41_flash_d_p/tt/csrc/engram_host.cpp": "6a23418f0dbe3faab1ccef0c79bdc02b26f7e662"
+    },
+    "flash_d_p/tt/engram.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/engram.py": "3dad4f5a9ce5b0b42a3fd2c54cb929e6ef758966"
+    },
+    "flash_d_p/tt/engram_add.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/engram_add.py": "2d3c7bee2e0444054fec3fa0902ff58f5dce590b"
+    },
+    "flash_d_p/tt/engram_bfp8.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/engram_bfp8.py": "61d67c406b2d1519c0fa5d8b4cefc06065885018"
+    },
+    "flash_d_p/tt/engram_device.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/engram_device.py": "0c6fe69a7dcbfd52dbc638585fedd10aeb65bd27"
+    },
+    "flash_d_p/tt/engram_host_cpp.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/engram_host_cpp.py": "abd386206549a7db798c4165d99bb916a7fcd205"
+    },
+    "flash_d_p/tt/engram_kv.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/engram_kv.py": "e8bafa900de5543522616f543b1e48208338b277"
+    },
+    "flash_d_p/tt/experts.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/experts.py": "75767c1059b6e97c1065a00d1d592495fb30083f"
+    },
+    "flash_d_p/tt/fabric_lines.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/fabric_lines.py": "b190ca66a54482ea727ab6643fa6bc3fecae56c7"
+    },
+    "flash_d_p/tt/ffn_feed.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/ffn_feed.py": "70f6933553b8366f3e53d3b5e735ecc2a6bcf6cc"
+    },
+    "flash_d_p/tt/gmm_fit.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/gmm_fit.py": "0be4e52e4e0b86c23fc27a4f4eb53c251e86ae6e"
+    },
+    "flash_d_p/tt/halo_tap.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/halo_tap.py": "4ab7e0d2ce4e0547b733aea3877411468a4a14d4"
+    },
+    "flash_d_p/tt/history_gather.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/history_gather.py": "a80e23f9da30781888883bfd51de684fec32778d"
+    },
+    "flash_d_p/tt/host_alloc.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/host_alloc.py": "97266a21e43af76a876cf1f8a620bef922b3fad1"
+    },
+    "flash_d_p/tt/index_keys.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/index_keys.py": "d2346896cb74d7f80a9cf2c400e36c4fec1cce02"
+    },
+    "flash_d_p/tt/indexer.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/indexer.py": "4a8f6a3aaa61a0277b040d8a85eb3bd7b29eae88"
+    },
+    "flash_d_p/tt/indirect.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/indirect.py": "cdc4f2a01fd376aa270e9b0fd39c991c50283b34"
+    },
+    "flash_d_p/tt/kv.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/kv.py": "0acbcac5a5cf411a04c63aa746998731bc06815e"
+    },
+    "flash_d_p/tt/layout.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/layout.py": "1e99ab5d03f1faa85aa7b1a51085c95d28049248"
+    },
+    "flash_d_p/tt/lean.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/lean.py": "940755a1f5ae4243b60f1500336567dcbdd94387"
+    },
+    "flash_d_p/tt/mhc.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/mhc.py": "8e8b6ebabfaad998d509a489b0bfdbc1ac6f5df3"
+    },
+    "flash_d_p/tt/mm_configs.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/mm_configs.py": "09606f67624d80471427b2b7f1fd4355dd8e2ab0"
+    },
+    "flash_d_p/tt/model.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/model.py": "b48ac07a7ef5e74838729f2987f0ac0fe70b0c43"
+    },
+    "flash_d_p/tt/moe_block_adapter.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/moe_block_adapter.py": "07f51a4b05424d08ab0349cf907d1954ae365406"
+    },
+    "flash_d_p/tt/moe_block_main_adapter.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/moe_block_main_adapter.py": "474c619021c25f2a559838401a52a3f09d7f99ff"
+    },
+    "flash_d_p/tt/moe_block_v2_adapter.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/moe_block_v2_adapter.py": "90c85f34f886f39c10ce5b254bece642708efca1"
+    },
+    "flash_d_p/tt/norm.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/norm.py": "e08012619eabd10c65f5dea3db0e9d8056742106"
+    },
+    "flash_d_p/tt/p_rc.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/p_rc.py": "e2cb662b5fa59fcff49e1195f640f45bb1f468df"
+    },
+    "flash_d_p/tt/p_trace_set.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/p_trace_set.py": "a018a2531623630418206628d88f2025a42fd733"
+    },
+    "flash_d_p/tt/page_copy.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/page_copy.py": "3ccaa21eca9010628553408b7dd1ab46db05d423"
+    },
+    "flash_d_p/tt/pf2_flags.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/pf2_flags.py": "79dceb72a58087f396fdf8e275c25d00b088298d"
+    },
+    "flash_d_p/tt/pin_ind.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/pin_ind.py": "5a54581518f44f12e610794356049cea56cb4fa9"
+    },
+    "flash_d_p/tt/prepared_tail.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/prepared_tail.py": "1aaf9fbf4279704f803adb0d9bf88d6bdf8b08f7"
+    },
+    "flash_d_p/tt/q_a.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/q_a.py": "bff0c19e68dda517f237474d2d5196c857822f60"
+    },
+    "flash_d_p/tt/residual.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/residual.py": "86e69462aad44081f2c599164f1c25cfa54e5a27"
+    },
+    "flash_d_p/tt/resume.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/resume.py": "024a6be473ec30c879153ef3960001b75854345a"
+    },
+    "flash_d_p/tt/rope.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/rope.py": "502570ccd1188747ba29388b6ac955bf73efb2dc"
+    },
+    "flash_d_p/tt/route_1d.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/route_1d.py": "ef530ac6ea4ee85871c527e954edfd51f7adcee1"
+    },
+    "flash_d_p/tt/runners/__init__.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/runners/__init__.py": "9a626dc3b86c80003f516adc2319d8b5d5849bfe"
+    },
+    "flash_d_p/tt/runners/adapter.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/runners/adapter.py": "dd65634255397d99c8579826a84ef6c394295fc3"
+    },
+    "flash_d_p/tt/runners/kv_contract.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/runners/kv_contract.py": "0a57545e6ce01343851a61e9ec7fa0f5ea66d717"
+    },
+    "flash_d_p/tt/served.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/served.py": "74a29559004f9db356bd1f6987c993a560cc6ea2"
+    },
+    "flash_d_p/tt/settings.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/settings.py": "60d8f1c4e804d3db8f67bc91a66977e8aa7d1548"
+    },
+    "flash_d_p/tt/snapshot_send.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/snapshot_send.py": "ec5612aba53c170d7fd097a5df487947d47ea504"
+    },
+    "flash_d_p/tt/snapshot_send_ml.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/snapshot_send_ml.py": "47f51c9eb3e71711c8b9db2813794f23e3e8f155"
+    },
+    "flash_d_p/tt/sparse_attention.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/sparse_attention.py": "abb718ee23d72def70d50556574c5ef2130fbad2"
+    },
+    "flash_d_p/tt/store_api.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/store_api.py": "e1db1fc19aba247ecb6f3e6096bab7637b13740d"
+    },
+    "flash_d_p/tt/tail_api.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/tail_api.py": "5e701d306056fbc73ae883fe9bb2c0f05309812c"
+    },
+    "flash_d_p/tt/trace_overlap.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/trace_overlap.py": "314c143095628e387be6650cb2fcaf42eba16f03"
+    },
+    "flash_d_p/tt/vision_p.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/vision_p.py": "eae0d8ce68fbd00a1125cf3f6e74ef1d557e882a"
+    },
+    "flash_d_p/tt/weight_share.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/weight_share.py": "0c66c42bdb0ec562174312fff3fca3255eb63413"
+    },
+    "flash_d_p/tt/weight_source.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/weight_source.py": "08d8b833b5e3dce6e8582410c30430d36ca97178"
+    },
+    "flash_d_p/tt/weighted_combine.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/weighted_combine.py": "08538e375b5aca823ac86117a014561595a8d965"
+    },
+    "flash_d_p/tt/window_send.py": {
+      "models/demos/deepseek_v41_flash_d_p/tt/window_send.py": "257dacc473e2ee8c0f02e0e13db2f0d2dbbebf99"
+    }
+  }
+}

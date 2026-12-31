@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: Apache-2.0
+# Serving geometry. Mesh shapes describe logical ranks, independent of physical Galaxy coordinates.
+model: deepseek_v41_flash_d_p
+display_name: DeepSeek-V4.1-Flash (layers 0-3, 14, 20, 21, 24)
+hf_id: deepseek-ai/DeepSeek-V4.1-Flash
+model_dir: models/demos/blackhole/deepseek_v41_flash_ac4k/upstream/flash_d_p
+hooks: models.demos.blackhole.deepseek_v41_flash_ac4k.upstream.flash_d_p.bringup.hooks
+num_layers: 40
+prior: null
+layers: 0-3,14,20,21,24
+deploy:
+  box: galaxy_4x4
+  seq: 524288
+  chunk: 4096
+boxes:
+  galaxy_4x4:
+    name: Blackhole Galaxy, 4 rows as a 4x4 torus (FABRIC_2D_TORUS_XY)
+    chip: Blackhole p150b
+    mesh:
+    - 4
+    - 4
+    chip_dram_gb: 32
+    device_params:
+      fabric_config: FABRIC_2D_TORUS_XY
+      l1_small_size: 24576
+  galaxy_8x4:
+    name: Blackhole Galaxy
+    chip: Blackhole p150b
+    mesh:
+    - 8
+    - 4
+    chip_dram_gb: 32
+    device_params:
+      fabric_config: FABRIC_2D
+      l1_small_size: 24576
+  loudbox_2x4:
+    name: Blackhole LoudBox, 8x p150b, mesh 2x4 (FABRIC_2D)
+    chip: Blackhole p150b
+    mesh:
+    - 2
+    - 4
+    chip_dram_gb: 32
+    device_params:
+      fabric_config: FABRIC_2D
+      l1_small_size: 24576
+  quietbox_2x2:
+    name: 4x Blackhole p300c (2 cards), mesh 2x2 (FABRIC_2D)
+    chip: Blackhole p300c
+    mesh:
+    - 2
+    - 2
+    chip_dram_gb: 32
+    device_params:
+      fabric_config: FABRIC_2D
+      l1_small_size: 24576
+run:
+  box: quietbox_2x2
+  mode: partial
+target:
+  seq: 55296
+  chunk: 2048
+  dtype: bf16
+block_types:
+  swa:
+    layers:
+    - 0
+    representative: 0
+  swa_engram:
+    layers:
+    - 1
+    representative: 1
+  enc_source:
+    layers:
+    - 2
+    - 8
+    representative: 2
+  enc_source_engram:
+    layers:
+    - 14
+    representative: 14
+  enc_reuse:
+    layers: 3-7,9-13,15-19
+    representative: 3
+  dec_candidate:
+    layers:
+    - 20
+    representative: 20
+  dec_reindex:
+    layers:
+    - 24
+    - 28
+    - 32
+    - 36
+    representative: 24
+  dec_reuse:
+    layers: 21-23,25-27,29-31,33-35,37-39
+    representative: 21
+state:
+  kind: mixed
+  tensors:
+  - window_kv
+  - compress_kv
+  - compress_partial
+  - index_k
+  - topk_idx
+  - candidates
+  - engram_tail
+  by_block_type:
+    swa:
+    - window_kv
+    swa_engram:
+    - window_kv
+    - engram_tail
+    enc_source:
+    - window_kv
+    - compress_kv
+    - compress_partial
+    - index_k
+    - topk_idx
+    enc_source_engram:
+    - window_kv
+    - compress_kv
+    - compress_partial
+    - index_k
+    - topk_idx
+    - engram_tail
+    enc_reuse:
+    - window_kv
+    dec_candidate:
+    - window_kv
+    - compress_kv
+    - index_k
+    - topk_idx
+    - candidates
+    dec_reindex:
+    - window_kv
+    - topk_idx
+    dec_reuse:
+    - window_kv
+  fixed:
+  - window_kv
+  - compress_partial
+  - engram_tail
+hf:
+  revision: 5254448103b6254fc646dacbca1cbbf20e9216c1
+  parity_seq: 4096
+  custom_loader: true
+contract:
+  adapter: deepseek_v41_flash_d_p
+paths:
+  hf: hf
